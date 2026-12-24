@@ -11,7 +11,9 @@ export async function GET() {
       name: APP_INFO.name,
       scannerVersion: APP_INFO.scannerVersion,
       rulesVersion: APP_INFO.rulesVersion,
-      database: "sqlite (node:sqlite)",
+      database: process.env.VERCEL && !process.env.QUANTASHIELD_DB_PATH
+        ? "sqlite (ephemeral /tmp on Vercel)"
+        : "sqlite (node:sqlite)",
       timestamp: new Date().toISOString(),
     });
   } catch (err) {

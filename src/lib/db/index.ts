@@ -16,6 +16,10 @@ let singletonDb: DatabaseSync | null = null;
 
 function resolveDbFile(): string {
   if (DB_PATH === ":memory:") return ":memory:";
+  // On Vercel serverless, /var/task is read-only; use writable /tmp (ephemeral across cold starts).
+  if (process.env.VERCEL && !process.env.QUANTASHIELD_DB_PATH) {
+    return "/tmp/quantashield.db";
+  }
   const resolved = path.isAbsolute(DB_PATH)
     ? DB_PATH
     : path.resolve(/*turbopackIgnore: true*/ process.cwd(), DB_PATH);
@@ -28,7 +32,7 @@ export function getDb(): DatabaseSync {
   const dbFile = resolveDbFile();
   const db = new DatabaseSync(dbFile);
   db.exec("PRAGMA foreign_keys = ON;");
-  if (dbFile !== ":memory:") {
+  if (dbFile !== ":memory:" && !dbFile.startsWith("/tmp/")) {
     db.exec("PRAGMA journal_mode = WAL;");
   }
   initSchema(db);
