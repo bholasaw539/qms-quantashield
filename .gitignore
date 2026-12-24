@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local environment files & secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite database & scan data (private!)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Testing / logs
+coverage/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --qs-bg: #0b0d12;
+  --qs-surface: #11151e;
+  --qs-surface-elevated: #161b26;
+  --qs-border: #232a3b;
+  --qs-text: #f1f5f9;
+  --qs-text-secondary: #94a3b8;
+  --qs-text-muted: #64748b;
+  --qs-purple: #7c3aed;
+  --qs-purple-soft: rgba(124, 58, 237, 0.14);
+  --qs-blue: #3b82f6;
+  --qs-blue-soft: rgba(59, 130, 246, 0.14);
+  --qs-code-bg: #0a0d14;
+  --qs-accent-text: #93c5fd;
+  --qs-pill-bg: rgba(59, 130, 246, 0.12);
+  --qs-pill-border: rgba(59, 130, 246, 0.28);
+  --qs-active-bg: linear-gradient(90deg, rgba(124, 58, 237, 0.2), rgba(59, 130, 246, 0.15));
+  --qs-active-text: #93c5fd;
+}
+
+[data-theme="light"] {
+  --qs-bg: #f4f6fa;
+  --qs-surface: #ffffff;
+  --qs-surface-elevated: #f8fafc;
+  --qs-border: #dce2ee;
+  --qs-text: #0f172a;
+  --qs-text-secondary: #475569;
+  --qs-text-muted: #64748b;
+  --qs-purple: #6d28d9;
+  --qs-purple-soft: rgba(109, 40, 217, 0.1);
+  --qs-blue: #2563eb;
+  --qs-blue-soft: rgba(37, 99, 235, 0.1);
+  --qs-code-bg: #f1f5f9;
+  --qs-accent-text: #1d4ed8;
+  --qs-pill-bg: rgba(37, 99, 235, 0.1);
+  --qs-pill-border: rgba(37, 99, 235, 0.28);
+  --qs-active-bg: linear-gradient(90deg, rgba(109, 40, 217, 0.12), rgba(37, 99, 235, 0.1));
+  --qs-active-text: #4c1d95;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--qs-bg);
+    color: var(--qs-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    border-color: var(--qs-border);
+  }
+}
+
+.qs-card {
+  background-color: var(--qs-surface);
+  border: 1px solid var(--qs-border);
+  border-radius: 14px;
+}
+
+.qs-card-elevated {
+  background-color: var(--qs-surface-elevated);
+  border: 1px solid var(--qs-border);
+  border-radius: 12px;
+}
+
+.qs-subtle-grid {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.10), transparent 36%),
+    radial-gradient(circle at 92% 4%, rgba(59, 130, 246, 0.08), transparent 32%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}

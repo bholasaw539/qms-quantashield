@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to **QMS QuantaShield** are documented here.
+
+## [0.3.0] — 2026-12-24 (Phases 3–6 Complete)
+
+### Added
+- **Phase 3 — Contract Security Passport (`/passport`, `/passport/[slug]`, `/api/reports*`):** Public/private shareable reports with hashed private access tokens, canonical **SHA-256 integrity hash** + verification tool, **SARIF v2.1.0** download, JSON download, and crisp print-to-PDF layout.
+- **Phase 4 — Security Knowledge Center (`/knowledge`):** 8 cited guides covering NIST FIPS 203 (`ML-KEM`), FIPS 204 (`ML-DSA`), FIPS 205 (`SLH-DSA`), hybrid finality (`ML-DSA-44` + `Ed25519`) vs EVM user signing, QMS Testnet EVM differences, and migration checklists — every article carries official URLs and `lastVerified: 2026-12-24`.
+- **Phase 5 — Interactive Attack Simulator (`/simulator`):** 5 isolated local educational labs (Reentrancy, Signature Replay, `tx.origin` Phishing, Unsafe `ecrecover`, 65-Byte PQ Migration Trap) with step-by-step Vulnerable vs Patched traces and side-by-side Solidity code.
+- **Phase 6 — Monitoring & Developer Infrastructure (`/monitoring`, `/developers`, `/api/monitoring*`, `/api/v1/scan`, `cli/quantashield.mjs`, `.github/workflows/quantashield.yml`):** Watchlist & live on-chain drift detection (`eth_getCode`, EIP-1967 proxy slot, Blockscout verification), API v1 with optional `QUANTASHIELD_API_KEY` (`timingSafeEqual`) + rate limiter + JSON/SARIF + `failOn` CI threshold, standalone CLI, and GitHub Actions workflow template.
+- **Automated Tests:** Added suites for reports/SARIF/hash tampering and knowledge/simulator invariants.
+
+## [0.2.0] — 2026-12-24 (Phase 2 — Developer Intelligence)
+
+### Added
+- **Module D — PQ Migration Assistant (`/migration`, `/api/migration`):** Rule-driven migration checklists grounded in NIST FIPS 203/204/205 & QMS docs, illustrative before/after Solidity examples, specialist-review flags, browser-saved checklist progress, and automatic exclusion of dismissed findings.
+- **Module E — Cryptography Library Analyzer (`/libraries`, `/api/libraries`):** Static parsers for `package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `foundry.toml`, `remappings.txt`, and Solidity imports; OpenZeppelin v4→v5 and legacy Solidity/EVM compatibility checks; optional privacy-first **OSV.dev** live advisory lookup (OFF by default, zero fabricated CVEs); SQLite persistence (`dependency_scans`).
+- **Reproducible Scan Comparison (`/compare`, `/api/compare`):** Fingerprint-based diffing across any two stored scans (new, resolved, changed severity, PQ/category score deltas) with version-mismatch comparability warnings.
+- **UI Polish from Phase 1 QA:** Improved Light Mode contrast, pure-React inline `bold`/`code` rendering for finding text, and explicit `Compiler` version badge on Scan Detail.
+- **Automated Tests:** Added unit tests for migration plans, dependency parsing + OSV mock/offline handling, and scan comparison.
+
+## [0.1.0] — 2026-12-24 (Phase 1 — Core MVP)
+
+### Added
+- **Phase 0 Planning Docs:** `ARCHITECTURE.md`, `IMPLEMENTATION_PLAN.md`, `DETECTION_RULES.md`, `SECURITY.md`, `PROJECT_STRUCTURE.md`.
+- **Original Branding:** Geometric hexagonal shield SVG logo & favicon (`public/logo.svg`, `public/favicon.svg`), dark charcoal / deep purple / electric blue theme with Light/Dark toggle.
+- **SQLite Persistence (`node:sqlite`):** Tables for `scans`, `scan_files`, `findings`, `finding_reviews`, and `category_scores` with foreign-key cascade delete and opt-in `retain_source` privacy control.
+- **QMS Testnet Integration:** Verified read-only `viem` RPC client (`Chain ID 19480`, `rpc.testnet.qms.finance`) + Blockscout V2 primary / V1 fallback contract source fetcher + EIP-1967 proxy slot check + strict SSRF host allowlist.
+- **Modular AST Detection Engine (`v1.0.0` rules):** `QS-CRYPTO-001..007`, `QS-SIG-001..006`, `QS-KEY-001..004`, `QS-UPG-001..004`, `QS-PQ-001..004`, and verified QMS rules `QS-QMS-001..003`.
+- **PQ Readiness Scorer:** Transparent 5-category weighted methodology separating missing source info (`N/A`) from confirmed risks.
+- **Core UI Pages:** Overview Dashboard (Module A), Smart Contract Scanner (Module B), PQ Readiness Analyzer (Module C), Scan History, Scan Detail with False Positive review workflow & JSON export, Settings, and honest `Planned` pages for Modules D–J.
+- **Benchmark Lab & Tests:** 9 controlled Solidity sample contracts (`contracts-benchmark/`) + 21 automated Vitest tests (all passing).
+- **Documentation:** `README.md`, `ENVIRONMENT_SETUP.md`, `API_DOCUMENTATION.md`, `TESTING.md`.

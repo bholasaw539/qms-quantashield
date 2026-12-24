@@ -1,0 +1,30 @@
+name: QMS QuantaShield Security Check
+
+on:
+  pull_request:
+    paths:
+      - "**/*.sol"
+  workflow_dispatch:
+
+jobs:
+  quantashield-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install QuantaShield dependencies & start local API
+        env:
+          QUANTASHIELD_API_KEY: ${{ secrets.QUANTASHIELD_API_KEY }}
+        run: |
+          echo "Configure QUANTASHIELD_API_URL to your deployed QuantaShield instance before enabling in CI."
+          # Example:
+          # node cli/quantashield.mjs contracts/MyContract.sol \
+          #   --api-url "$QUANTASHIELD_API_URL" \
+          #   --format sarif \
+          #   --fail-on high > quantashield.sarif
