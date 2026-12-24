@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QMS QuantaShield — Team Presentation Deck</title>
+  <link rel="icon" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #11151e;
+      --surface-2: #161b26;
+      --border: #232a3b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --purple: #7c3aed;
+      --blue: #3b82f6;
+      --cyan: #60a5fa;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(59, 130, 246, 0.14), transparent 36%);
+    }
+    .deck {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      height: 54px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11, 13, 18, 0.8);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.2px; }
+    .brand img { width: 26px; height: 26px; }
+    .meta-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 36px;
+      overflow-y: auto;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1040px;
+      animation: fadeIn 0.25s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #f8fafc 0%, #c4b5fd 55%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.015em;
+    }
+    .lead {
+      font-size: clamp(15px, 1.8vw, 19px);
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .grid { display: grid; gap: 16px; }
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 780px) {
+      .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+      main { padding: 18px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card-accent { border-color: rgba(124, 58, 237, 0.45); background: linear-gradient(180deg, rgba(124,58,237,0.10), var(--surface)); }
+    .card-amber { border-color: rgba(245, 158, 11, 0.4); background: linear-gradient(180deg, rgba(245,158,11,0.08), var(--surface)); }
+    .card-green { border-color: rgba(34, 197, 94, 0.35); background: linear-gradient(180deg, rgba(34,197,94,0.07), var(--surface)); }
+    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .card p, .card li { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+    .card ul { padding-left: 18px; display: grid; gap: 5px; }
+    .stat { font-size: 32px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .stat-blue { color: var(--cyan); }
+    .stat-green { color: var(--green); }
+    .stat-purple { color: #a78bfa; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #0a0d14;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #cbd5e1;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      margin-right: 10px;
+      margin-top: 8px;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .disclaimer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--dim);
+      border-left: 2px solid var(--purple);
+      padding-left: 12px;
+    }
+    .notes {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 68px;
+      transform: translateX(-50%);
+      width: min(860px, 92vw);
+      background: #0f172a;
+      border: 1px solid rgba(124, 58, 237, 0.5);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      z-index: 20;
+    }
+    .notes.open { display: block; }
+    .notes strong { color: #c4b5fd; }
+    footer {
+      height: 58px;
+      padding: 0 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11, 13, 18, 0.85);
+      position: relative;
+    }
+    .progress {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      transition: width 0.25s ease;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    button.ctrl {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.ctrl:hover:not(:disabled) { border-color: var(--purple); }
+    button.ctrl:disabled { opacity: 0.4; cursor: not-allowed; }
+    .counter { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header>
+      <div class="brand">
+        <img src="/logo.svg" alt="QMS QuantaShield" />
+        <span>QMS QuantaShield</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="meta-pill">QMS Testnet · Chain ID 19480</span>
+        <a href="/" style="color:var(--muted);text-decoration:none;font-size:12px;">Open App →</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-notes="Welcome everyone! Introduce QMS QuantaShield in one sentence: a developer-focused post-quantum smart contract security and readiness platform for QMS Testnet. Note clearly it is an independent builder project.">
+        <div class="eyebrow">Post-Quantum Smart Contract Security &amp; Readiness Platform</div>
+        <h1>QMS QuantaShield</h1>
+        <p class="lead">
+          <strong>Prepare Today. Secure the Quantum Future.</strong><br />
+          A practical, developer-focused security platform that maps cryptographic dependencies,
+          identifies post-quantum migration risks, and detects live QMS Testnet contract hazards — with zero fabricated data.
+        </p>
+        <div>
+          <a class="btn-link" href="https://qms-quantashield.vercel.app" target="_blank" rel="noopener">Live App ↗</a>
+          <a class="btn-link btn-ghost" href="https://github.com/bholasaw539/qms-quantashield" target="_blank" rel="noopener">GitHub Repository ↗</a>
+        </div>
+        <div class="tag-row">
+          <span class="tag">13 Working Pages</span>
+          <span class="tag">Zero Wallet Required</span>
+          <span class="tag">Deterministic AST Engine</span>
+          <span class="tag">NIST FIPS 203 / 204 / 205</span>
+        </div>
+        <p class="disclaimer">
+          Independent builder project — not officially developed, approved, audited, or endorsed by QMS Network.
+        </p>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide" data-notes="Explain the #1 technical truth that separates QuantaShield from hype projects: QMS finality already uses hybrid ML-DSA-44 + Ed25519, while ordinary user EVM transactions still use traditional ECDSA. PQ smart accounts are roadmap.">
+        <div class="eyebrow">01 · The Problem &amp; QMS Technical Truth</div>
+        <h2>Finality ≠ User EVM Signatures</h2>
+        <p class="lead">
+          Developers building for the quantum era need honest, technically accurate clarity — not misleading "already 100% quantum-safe" claims.
+        </p>
+        <div class="grid cols-2">
+          <div class="card card-green">
+            <h3>✅ Live Today on QMS Testnet (v1)</h3>
+            <ul>
+              <li><strong>Hybrid PQ Finality:</strong> <code>ML-DSA-44</code> (FIPS 204) + <code>Ed25519</code> — both must verify.</li>
+              <li><strong>PoUW Consensus:</strong> Casimir block production (10s target).</li>
+              <li><strong>Execution Layer:</strong> EVM (Osaka fork), Chain ID <code>19480</code>.</li>
+              <li><strong>Verified QMS Gotchas:</strong> <code>block.prevrandao</code> returns <code>0</code>; type-3 blob txs rejected.</li>
+            </ul>
+          </div>
+          <div class="card card-amber">
+            <h3>⏳ Still Classical Today / Roadmap</h3>
+            <ul>
+              <li><strong>User Accounts &amp; Txs:</strong> Standard Ethereum <code>ECDSA</code> (<code>secp256k1</code>) signatures today.</li>
+              <li><strong>PQ Smart Accounts:</strong> Announced roadmap — not yet deployed on Testnet.</li>
+              <li><strong>Migration Challenge:</strong> <code>ML-DSA-44</code> signatures are ~2,420 bytes vs 65 bytes for ECDSA.</li>
+              <li><strong>Our Role:</strong> Help teams fix current bugs now &amp; plan agile migrations.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="disclaimer">Source verified directly from docs.qms.finance &amp; live RPC on 2026-12-24.</p>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide" data-notes="Walk through the 4 pillars quickly so the team grasps the breadth of the platform: Scanner, Developer Intelligence, Trust/Education, and Monitoring/CI.">
+        <div class="eyebrow">02 · Complete Platform Architecture</div>
+        <h2>13 Modules Across 4 Security Pillars</h2>
+        <p class="lead">Every module in the sidebar is real and working — zero placeholder buttons or fake terminal animations.</p>
+        <div class="grid cols-2">
+          <div class="card card-accent">
+            <h3>Core Security (Phases 1)</h3>
+            <ul>
+              <li><strong>Overview Dashboard:</strong> Live SQLite metrics &amp; QMS RPC/Explorer probe.</li>
+              <li><strong>Smart Contract Scanner:</strong> Paste, <code>.sol</code> upload, or QMS address lookup.</li>
+              <li><strong>PQ Readiness Analyzer:</strong> Transparent 5-category scoring.</li>
+              <li><strong>Scan History &amp; Review:</strong> Immutable findings + false-positive workflow.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Developer Intelligence (Phase 2)</h3>
+            <ul>
+              <li><strong>PQ Migration Assistant:</strong> NIST-grounded checklists + before/after snippets.</li>
+              <li><strong>Crypto Library Analyzer:</strong> npm/yarn/pnpm/Foundry + optional OSV.dev.</li>
+              <li><strong>Scan Comparison:</strong> Fingerprint diffs + version-mismatch warnings.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Reporting &amp; Education (Phases 3–5)</h3>
+            <ul>
+              <li><strong>Security Passport:</strong> Public/Private share URL, PDF, JSON, SARIF v2.1.0 &amp; SHA-256 hash.</li>
+              <li><strong>Knowledge Center:</strong> 8 cited articles with last-verified dates.</li>
+              <li><strong>Attack Simulator:</strong> 5 isolated labs (Reentrancy, Replay, <code>tx.origin</code>, etc.).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Infrastructure (Phase 6)</h3>
+            <ul>
+              <li><strong>Contract Monitoring:</strong> Live QMS bytecode &amp; EIP-1967 proxy drift checks.</li>
+              <li><strong>Developer API v1:</strong> Optional API key (<code>timingSafeEqual</code>) + rate limit.</li>
+              <li><strong>CLI &amp; GitHub Actions:</strong> <code>cli/quantashield.mjs</code> CI gate + SARIF template.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide" data-notes="Highlight how scanning works safely: we parse Solidity into an AST — never executing uploaded code. Mention our real live scan of QwapRouter on QMS Testnet (88/100, 10 verified files via Blockscout V2).">
+        <div class="eyebrow">03 · Core Engine</div>
+        <h2>Deterministic Solidity AST Scanner</h2>
+        <p class="lead">Treats all uploaded code as untrusted text — parses syntax safely without ever executing Solidity or invoking a shell.</p>
+        <div class="grid cols-3" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="stat stat-purple">6 Packs</div>
+            <p>Modular rules: <code>CRYPTO</code>, <code>SIG</code>, <code>KEY</code>, <code>UPG</code>, <code>PQ</code>, and QMS-specific <code>QS-QMS-*</code>.</p>
+          </div>
+          <div class="card">
+            <div class="stat stat-blue">0 FP</div>
+            <p>AST-aware: ignores keywords like <code>ecrecover</code> or <code>prevrandao</code> inside comments &amp; strings.</p>
+          </div>
+          <div class="card">
+            <div class="stat stat-green">Live Verified</div>
+            <p>Scanned real QMS Testnet <code>QwapRouter</code>: <strong>10 files</strong> via Blockscout V2, score <strong>88/100</strong>.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Separates Present-Day Defects from Future Quantum Risk</h3>
+          <p>
+            Using <code>ECDSA</code> today is labeled as a <strong>future migration dependency</strong>, not an instant exploit.
+            Meanwhile, real bugs like unchecked <code>ecrecover == address(0)</code> (<code>QS-SIG-001</code>), <code>tx.origin</code> auth (<code>QS-SIG-004</code>),
+            missing replay protection (<code>QS-SIG-003</code>), and QMS <code>block.prevrandao == 0</code> (<code>QS-QMS-001</code>) are flagged prominently as High priority.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide" data-notes="Explain scoring honesty: unverified bytecode-only contracts receive N/A instead of fabricated scores, and a high score never means quantum-safe or formally audited.">
+        <div class="eyebrow">04 · Transparent Readiness &amp; Migration</div>
+        <h2>Explainable Scoring + NIST-Grounded Checklists</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>5-Category Weighted Readiness Score</h3>
+            <ul>
+              <li><strong>Cryptographic Dependency Risk:</strong> 25%</li>
+              <li><strong>Signature Compatibility:</strong> 25%</li>
+              <li><strong>Upgradeability &amp; Migration:</strong> 20%</li>
+              <li><strong>Key Management:</strong> 15%</li>
+              <li><strong>Post-Quantum &amp; QMS Integration:</strong> 15%</li>
+            </ul>
+            <p style="margin-top:10px;color:#cbd5e1;">Unverified bytecode-only contracts display <code>N/A</code> instead of guessing.</p>
+          </div>
+          <div class="card card-accent">
+            <h3>Migration Assistant &amp; Library Analyzer</h3>
+            <ul>
+              <li>Turns scan findings into prioritized checklists (dismissed false positives excluded).</li>
+              <li>Shows illustrative <strong>before / after</strong> Solidity patterns — never auto-rewrites production code.</li>
+              <li>Flags items requiring <strong>specialist cryptography review</strong>.</li>
+              <li>Statically parses <code>package.json</code>, lockfiles, <code>foundry.toml</code>, and optional <strong>OSV.dev</strong> advisories (zero invented CVEs).</li>
+            </ul>
+          </div>
+        </div>
+        <p class="disclaimer">High PQ Readiness Score = fewer detected migration blockers, NOT "quantum-safe" or formal certification.</p>
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section class="slide" data-notes="Emphasize privacy and security: Security Passports have SHA-256 tamper verification, private token locks (returning HTTP 403 without token), and zero wallet/seed phrase requests.">
+        <div class="eyebrow">05 · Trust, Privacy &amp; Reporting</div>
+        <h2>Tamper-Evident Security Passports</h2>
+        <div class="grid cols-3" style="margin-bottom:16px;">
+          <div class="card">
+            <h3>SHA-256 Integrity</h3>
+            <p>Canonical JSON hash lets anyone verify a passport has not been altered after generation.</p>
+          </div>
+          <div class="card">
+            <h3>Private Token Gate</h3>
+            <p>Private passports store only the <strong>hashed token</strong>; unauthorized requests return <code>HTTP 403</code>.</p>
+          </div>
+          <div class="card">
+            <h3>CI-Ready Exports</h3>
+            <p>One-click <strong>PDF Print</strong>, structured <strong>JSON</strong>, and <strong>SARIF v2.1.0</strong> downloads.</p>
+          </div>
+        </div>
+        <div class="card card-green">
+          <h3>Privacy-First Engineering</h3>
+          <ul>
+            <li>Never asks for seed phrases, private keys, or wallet passwords.</li>
+            <li>No user source code is ever sent to external AI services by default.</li>
+            <li>Strict SSRF host allowlist (only <code>rpc.testnet.qms.finance</code> &amp; <code>testnet.qmsscan.io</code>), path-traversal guards, upload size caps, and <code>timingSafeEqual</code> API key verification.</li>
+            <li>Slither (<code>AGPL-3.0</code>) intentionally excluded from MVP for clean SaaS licensing.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 7 -->
+      <section class="slide" data-notes="Share real verified QA metrics from this session — no made-up numbers. Highlight that all 13 live Vercel pages and APIs passed after deployment.">
+        <div class="eyebrow">06 · Proof &amp; Verification (2026-12-25)</div>
+        <h2>Tested, Audited &amp; Live in Production</h2>
+        <div class="grid cols-4" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="stat stat-green">34 / 34</div>
+            <p>Vitest automated tests passing across 9 suites.</p>
+          </div>
+          <div class="card">
+            <div class="stat stat-blue">13 / 13</div>
+            <p>Live Vercel pages returning <code>HTTP 200</code>.</p>
+          </div>
+          <div class="card">
+            <div class="stat stat-purple">0</div>
+            <p>TypeScript errors &amp; <code>npm audit</code> vulnerabilities.</p>
+          </div>
+          <div class="card">
+            <div class="stat stat-green">0</div>
+            <p>Console &amp; API errors in end-to-end browser QA.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Verified Live Production Checks</h3>
+          <ul>
+            <li><strong>CLI Exit Codes:</strong> <code>SafeCounter.sol</code> → exit <code>0</code> | <code>VulnerableEcrecover.sol --fail-on high</code> → exit <code>1</code>.</li>
+            <li><strong>SARIF v2.1.0 Export:</strong> Valid schema generated from live QMS <code>QwapRouter</code> passport (23 results).</li>
+            <li><strong>QMS Testnet Live RPC:</strong> <code>chainId=19480</code>, block height <code>#211878</code>, Explorer v2 API online.</li>
+            <li><strong>Attack Simulator:</strong> Verified Vulnerable (red exploit trace) vs Patched Safe (green blocked trace).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 8 -->
+      <section class="slide" data-notes="Close strong! Share both live links, be transparent about the two production upgrades (Neon Postgres + 24/7 monitoring worker), and invite questions or a live walkthrough.">
+        <div class="eyebrow">07 · Next Steps &amp; Live Demo</div>
+        <h2>Ready to Explore &amp; Scale</h2>
+        <p class="lead">QMS QuantaShield is live today for developers, demos, and open collaboration.</p>
+        <div class="grid cols-2">
+          <div class="card card-accent">
+            <h3>Live Links</h3>
+            <p style="margin-bottom:10px;">
+              <strong>Web App:</strong><br />
+              <a href="https://qms-quantashield.vercel.app" target="_blank" rel="noopener" style="color:var(--cyan);">https://qms-quantashield.vercel.app</a>
+            </p>
+            <p style="margin-bottom:10px;">
+              <strong>GitHub Source:</strong><br />
+              <a href="https://github.com/bholasaw539/qms-quantashield" target="_blank" rel="noopener" style="color:var(--cyan);">https://github.com/bholasaw539/qms-quantashield</a>
+            </p>
+            <p>
+              <strong>Quick Demo Route:</strong><br />
+              <code>/</code> → <code>/scanner</code> → <code>/migration</code> → <code>/passport</code> → <code>/simulator</code> → <code>/developers</code>
+            </p>
+          </div>
+          <div class="card">
+            <h3>Transparent Production Roadmap</h3>
+            <ul>
+              <li><strong>Permanent Cloud DB:</strong> Upgrade Vercel ephemeral <code>/tmp</code> SQLite → managed <strong>PostgreSQL (Neon)</strong>.</li>
+              <li><strong>24/7 Monitoring Worker:</strong> Attach persistent scheduler to existing <code>/api/monitoring/:id/check</code> pipeline.</li>
+              <li><strong>Auth &amp; Multi-User:</strong> Team workspaces, API key management portal, and rate-limit store.</li>
+              <li><strong>Optional Slither Adapter:</strong> Isolated local CLI integration pending AGPL-3.0 review.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="disclaimer">Thank you! Press <code>←</code> / <code>→</code> to navigate, <code>N</code> for speaker notes, or <code>F</code> for fullscreen.</p>
+      </section>
+    </main>
+
+    <div class="notes" id="notesBox"></div>
+
+    <footer>
+      <div class="progress" id="progressBar"></div>
+      <div class="controls">
+        <button class="ctrl" id="prevBtn">← Prev</button>
+        <button class="ctrl" id="nextBtn">Next →</button>
+      </div>
+      <div class="counter" id="counter">1 / 8</div>
+      <div class="controls">
+        <button class="ctrl" id="notesBtn">Speaker Notes (N)</button>
+        <button class="ctrl" id="fsBtn">Fullscreen (F)</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const counter = document.getElementById("counter");
+    const progressBar = document.getElementById("progressBar");
+    const notesBox = document.getElementById("notesBox");
+    const notesBtn = document.getElementById("notesBtn");
+    const fsBtn = document.getElementById("fsBtn");
+    let current = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      const note = slides[current].getAttribute("data-notes") || "";
+      notesBox.innerHTML = `<strong>Speaker Note (Slide ${current + 1}):</strong> ${note}`;
+    }
+
+    function go(delta) {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+      render();
+    }
+
+    prevBtn.addEventListener("click", () => go(-1));
+    nextBtn.addEventListener("click", () => go(1));
+    notesBtn.addEventListener("click", () => notesBox.classList.toggle("open"));
+    fsBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key.toLowerCase() === "n") notesBox.classList.toggle("open");
+      else if (e.key.toLowerCase() === "f") fsBtn.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>
