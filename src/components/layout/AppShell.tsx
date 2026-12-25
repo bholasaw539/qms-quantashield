@@ -171,8 +171,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
         <header
-          className="sticky top-0 z-30 h-14 border-b px-4 lg:px-6 flex items-center justify-between gap-4 backdrop-blur-md print:hidden"
-          style={{ backgroundColor: "color-mix(in srgb, var(--qs-bg) 88%, transparent)" }}
+          className="sticky top-0 z-30 h-16 border-b px-4 lg:px-8 flex items-center justify-between gap-4 backdrop-blur-md print:hidden"
+          style={{ backgroundColor: "color-mix(in srgb, var(--qs-bg) 82%, transparent)" }}
         >
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -214,7 +214,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-4 lg:px-8 py-6 max-w-7xl w-full mx-auto">{children}</main>
+        <main className="flex-1 px-4 lg:px-10 py-8 max-w-7xl w-full mx-auto">{children}</main>
       </div>
     </div>
   );
