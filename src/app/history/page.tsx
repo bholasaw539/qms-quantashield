@@ -10,6 +10,7 @@ export default function HistoryPage() {
   const [scans, setScans] = useState<ScanRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
+  const [sourceFilter, setSourceFilter] = useState<"all" | "paste" | "upload" | "address">("all");
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,6 +48,7 @@ export default function HistoryPage() {
   };
 
   const filtered = scans.filter((s) => {
+    if (sourceFilter !== "all" && s.sourceType !== sourceFilter) return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -74,15 +76,32 @@ export default function HistoryPage() {
         </Link>
       </div>
 
-      <div className="relative max-w-sm">
-        <Search className="w-4 h-4 absolute left-3 top-2.5" style={{ color: "var(--qs-text-muted)" }} />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search label, address, or type..."
-          className="w-full pl-9 pr-3 py-2 rounded-lg text-sm border bg-transparent focus:outline-none focus:border-violet-500"
-        />
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="relative flex-1 min-w-[220px] max-w-sm">
+          <Search className="w-4 h-4 absolute left-3 top-2.5" style={{ color: "var(--qs-text-muted)" }} />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search label, address, or type..."
+            className="w-full pl-9 pr-3 py-2 rounded-lg text-sm border bg-transparent focus:outline-none focus:border-violet-500"
+          />
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {(["all", "paste", "upload", "address"] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => setSourceFilter(mode)}
+              className={`px-3 py-1.5 rounded-full text-xs font-medium border capitalize transition ${
+                sourceFilter === mode ? "border-violet-500 bg-violet-500/15" : "hover:bg-slate-500/10"
+              }`}
+              style={{ color: sourceFilter === mode ? "var(--qs-active-text)" : "var(--qs-text-secondary)" }}
+            >
+              {mode === "address" ? "QMS Address" : mode}
+            </button>
+          ))}
+        </div>
       </div>
 
       {error && (

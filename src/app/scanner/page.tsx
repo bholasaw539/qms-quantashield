@@ -36,6 +36,7 @@ contract SampleSigVault {
 export default function ScannerPage() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const inFlightRef = useRef(false);
 
   const [mode, setMode] = useState<Mode>("paste");
   const [targetLabel, setTargetLabel] = useState("");
@@ -75,6 +76,8 @@ export default function ScannerPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (inFlightRef.current) return; // Prevent duplicate submissions
+    inFlightRef.current = true;
     setError(null);
     setSubmitting(true);
     try {
@@ -83,6 +86,7 @@ export default function ScannerPage() {
         if (!sourceCode.trim()) {
           setError("Please paste Solidity source code before scanning.");
           setSubmitting(false);
+          inFlightRef.current = false;
           return;
         }
         payload = {
@@ -96,6 +100,7 @@ export default function ScannerPage() {
         if (uploadedFiles.length === 0) {
           setError("Please select at least one .sol file.");
           setSubmitting(false);
+          inFlightRef.current = false;
           return;
         }
         payload = {
@@ -108,6 +113,7 @@ export default function ScannerPage() {
         if (!/^0x[a-fA-F0-9]{40}$/.test(contractAddress.trim())) {
           setError("Enter a valid 0x-prefixed 40-hex QMS Testnet contract address.");
           setSubmitting(false);
+          inFlightRef.current = false;
           return;
         }
         payload = {
@@ -131,6 +137,7 @@ export default function ScannerPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to run scan.");
       setSubmitting(false);
+      inFlightRef.current = false;
     }
   };
 

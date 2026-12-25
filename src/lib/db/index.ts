@@ -540,9 +540,12 @@ export function addFindingReview(
 
 export interface DashboardSummary {
   totalScans: number;
+  statusCounts: { completed: number; partial: number; failed: number };
   severityTotals: { critical: number; high: number; medium: number; low: number; info: number };
   averageReadinessScore: number | null;
   assessedScansCount: number;
+  readinessTrend: { label: string; score: number; createdAt: string }[];
+  topRecommendations: { ruleId: string; title: string; severity: StoredFinding["severity"]; occurrences: number }[];
   recentScans: ScanRecord[];
   recentFindings: {
     id: string;
@@ -562,6 +565,9 @@ export function getDashboardSummary(): DashboardSummary {
   const agg = db.prepare(`
     SELECT
       COUNT(*) AS total_scans,
+      COALESCE(SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END), 0) AS completed_count,
+      COALESCE(SUM(CASE WHEN status = 'partial' THEN 1 ELSE 0 END), 0) AS partial_count,
+      COALESCE(SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END), 0) AS failed_count,
       COALESCE(SUM(critical_count), 0) AS critical,
       COALESCE(SUM(high_count), 0) AS high,
       COALESCE(SUM(medium_count), 0) AS medium,
@@ -571,6 +577,25 @@ export function getDashboardSummary(): DashboardSummary {
       COUNT(overall_score) AS assessed_count
     FROM scans
   `).get() as Record<string, unknown>;
+
+  const trendRows = db.prepare(`
+    SELECT target_label, overall_score, created_at
+    FROM scans
+    WHERE overall_score IS NOT NULL
+    ORDER BY created_at ASC
+    LIMIT 20
+  `).all() as Record<string, unknown>[];
+
+  const recRows = db.prepare(`
+    SELECT rule_id, title, severity, COUNT(*) AS occ
+    FROM findings
+    WHERE severity IN ('critical', 'high', 'medium')
+    GROUP BY rule_id, title, severity
+    ORDER BY
+      CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 ELSE 2 END,
+      occ DESC
+    LIMIT 5
+  `).all() as Record<string, unknown>[];
 
   const recentScans = listScans(6);
   const recentFindingRows = db.prepare(`
@@ -584,6 +609,11 @@ export function getDashboardSummary(): DashboardSummary {
 
   return {
     totalScans: Number(agg.total_scans ?? 0),
+    statusCounts: {
+      completed: Number(agg.completed_count ?? 0),
+      partial: Number(agg.partial_count ?? 0),
+      failed: Number(agg.failed_count ?? 0),
+    },
     severityTotals: {
       critical: Number(agg.critical ?? 0),
       high: Number(agg.high ?? 0),
@@ -594,6 +624,17 @@ export function getDashboardSummary(): DashboardSummary {
     averageReadinessScore:
       typeof agg.avg_score === "number" ? Math.round(agg.avg_score) : null,
     assessedScansCount: Number(agg.assessed_count ?? 0),
+    readinessTrend: trendRows.map((r) => ({
+      label: String(r.target_label).slice(0, 14),
+      score: Number(r.overall_score),
+      createdAt: String(r.created_at),
+    })),
+    topRecommendations: recRows.map((r) => ({
+      ruleId: String(r.rule_id),
+      title: String(r.title),
+      severity: r.severity as StoredFinding["severity"],
+      occurrences: Number(r.occ),
+    })),
     recentScans,
     recentFindings: recentFindingRows.map((r) => ({
       id: String(r.id),

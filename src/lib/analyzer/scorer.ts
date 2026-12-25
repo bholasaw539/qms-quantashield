@@ -27,6 +27,14 @@ const PENALTY_BY_RULE: Record<string, number> = {
   "QS-QMS-001": 30,
   "QS-QMS-002": 15,
   "QS-QMS-003": 8,
+  "QS-PQ-006": 14,
+  "QS-SEC-001": 35,
+  "QS-SEC-002": 16,
+  "QS-SEC-003": 24,
+  "QS-SEC-004": 6,
+  "QS-SEC-005": 24,
+  "QS-SEC-006": 14,
+  "QS-SEC-007": 22,
 };
 
 const BONUS_BY_RULE: Record<string, number> = {

@@ -17,7 +17,7 @@ describe("Phase 4 Knowledge Center & Phase 5 Attack Simulator", () => {
   });
 
   it("ensures every simulator scenario has vulnerable exploit steps and blocked safe steps", () => {
-    expect(SIMULATION_SCENARIOS.length).toBe(5);
+    expect(SIMULATION_SCENARIOS.length).toBe(7);
     for (const s of SIMULATION_SCENARIOS) {
       expect(s.vulnerableSteps.some((st) => st.outcome === "exploit")).toBe(true);
       expect(s.safeSteps.some((st) => st.outcome === "blocked")).toBe(true);

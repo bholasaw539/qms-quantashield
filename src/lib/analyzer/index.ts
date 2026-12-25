@@ -5,6 +5,7 @@ import { runCryptoRules } from "@/lib/analyzer/rules/crypto";
 import { runKeyManagementRules } from "@/lib/analyzer/rules/keymgmt";
 import { runPqRules } from "@/lib/analyzer/rules/pq";
 import { runQmsRules } from "@/lib/analyzer/rules/qms";
+import { runSecurityRules } from "@/lib/analyzer/rules/security";
 import { runSignatureRules } from "@/lib/analyzer/rules/signatures";
 import { runUpgradeabilityRules } from "@/lib/analyzer/rules/upgradeability";
 import { computeReadinessScore } from "@/lib/analyzer/scorer";
@@ -61,6 +62,7 @@ export function analyzeSolidityProject(
     const keyFindings = runKeyManagementRules(pf);
     const pqFindings = runPqRules(pf);
     const qmsFindings = runQmsRules(pf);
+    const securityFindings = runSecurityRules(pf);
 
     const hasClassicalCrypto = cryptoFindings.some((f) =>
       ["QS-CRYPTO-001", "QS-CRYPTO-002", "QS-CRYPTO-003", "QS-CRYPTO-004", "QS-CRYPTO-006"].includes(f.ruleId)
@@ -73,7 +75,8 @@ export function analyzeSolidityProject(
       ...keyFindings,
       ...upgradeFindings,
       ...pqFindings,
-      ...qmsFindings
+      ...qmsFindings,
+      ...securityFindings
     );
   }
 

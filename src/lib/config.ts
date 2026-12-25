@@ -2,8 +2,8 @@ export const APP_INFO = {
   name: "QMS QuantaShield",
   shortName: "QuantaShield",
   tagline: "Prepare Today. Secure the Quantum Future.",
-  scannerVersion: "0.1.0",
-  rulesVersion: "1.0.0",
+  scannerVersion: "0.2.0",
+  rulesVersion: "1.1.0",
   disclaimer:
     "Independent builder project — not officially developed, approved, audited, or endorsed by QMS Network.",
   reportDisclaimer:

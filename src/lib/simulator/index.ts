@@ -228,4 +228,83 @@ function verifyAuth(bytes32 digest, bytes calldata sig) external view returns (b
       { label: "QMS EVM Compatibility", url: "https://docs.qms.finance/for-developers/evm-compatibility/" },
     ],
   },
+  {
+    id: "oracle-manipulation",
+    title: "Spot-Price Oracle Manipulation",
+    category: "Smart Contract Logic",
+    severity: "high",
+    summary:
+      "Shows how borrowing/minting against live AMM pool reserves (getReserves) can be exploited inside a single transaction via a flash swap.",
+    vulnerableCode: `// EDUCATIONAL SAMPLE — VULNERABLE
+function getCollateralValue(uint256 amount) public view returns (uint256) {
+    (uint112 reserveA, uint112 reserveB, ) = pair.getReserves(); // Spot price!
+    return (amount * reserveB) / reserveA;
+}`,
+    safeCode: `// SAFE — Manipulation-Resistant TWAP / Oracle + Sanity Checks
+function getCollateralValue(uint256 amount) public view returns (uint256) {
+    (uint256 price, uint256 updatedAt) = oracle.getLatestPrice();
+    require(block.timestamp - updatedAt <= MAX_STALENESS, "Stale price");
+    require(price > 0, "Invalid price");
+    return (amount * price) / 1e18;
+}`,
+    explanation:
+      "Spot reserves inside a single AMM pool move dramatically whenever a large swap executes. Reading `getReserves()` in the same transaction lets attackers temporarily inflate collateral value.",
+    mitigationSummary:
+      "Use time-weighted average prices (TWAP) or decentralized oracle feeds with staleness, zero-value, and deviation bounds.",
+    vulnerableSteps: [
+      { step: 1, actor: "Pool (Initial)", action: "AMM holds 100 TokenA / 100 QMS (1 TokenA = 1 QMS).", stateSnapshot: { spotPrice: "1.0 QMS", borrowLimit: "100 QMS" }, outcome: "normal" },
+      { step: 2, actor: "Attacker", action: "Executes huge flash swap skewing pool to 20 TokenA / 500 QMS.", stateSnapshot: { spotPrice: "25.0 QMS!", borrowLimit: "2,500 QMS" }, outcome: "exploit" },
+      { step: 3, actor: "Lending Protocol", action: "Reads manipulated getReserves() spot price and approves inflated loan.", stateSnapshot: { borrowed: "2,000 QMS", collateral: "100 TokenA" }, outcome: "exploit" },
+      { step: 4, actor: "Result", action: "Attacker repays swap; pool normalizes while protocol holds bad debt.", stateSnapshot: { protocolLoss: "1,900 QMS" }, outcome: "exploit" },
+    ],
+    safeSteps: [
+      { step: 1, actor: "Oracle (Initial)", action: "TWAP / multi-source oracle reports 1.0 QMS (updated 15s ago).", stateSnapshot: { twapPrice: "1.0 QMS", freshness: "OK" }, outcome: "normal" },
+      { step: 2, actor: "Attacker", action: "Skews single-block AMM spot price to 25.0 QMS.", stateSnapshot: { spotPrice: "25.0 QMS", twapPrice: "1.02 QMS" }, outcome: "normal" },
+      { step: 3, actor: "Lending Protocol", action: "Reads TWAP/staleness-checked price (~1.02 QMS) — rejects oversized borrow!", stateSnapshot: { status: "REVERTED", borrowed: "0 QMS" }, outcome: "blocked" },
+      { step: 4, actor: "Result", action: "Flash-swap manipulation fails to extract excess value.", stateSnapshot: { protocolLoss: "0 QMS" }, outcome: "blocked" },
+    ],
+    references: [
+      { label: "Solidity Security Considerations", url: "https://docs.soliditylang.org/en/latest/security-considerations.html" },
+    ],
+  },
+  {
+    id: "unsafe-external-call",
+    title: "Unsafe External Call (Unchecked Return Value)",
+    category: "Smart Contract Logic",
+    severity: "medium",
+    summary:
+      "Illustrates silent fund loss when low-level .call() or .send() fails and the contract ignores the boolean return value.",
+    vulnerableCode: `// EDUCATIONAL SAMPLE — VULNERABLE
+function payout(address payable recipient, uint256 amt) external {
+    require(pending[recipient] >= amt, "Insufficient");
+    pending[recipient] -= amt;
+    recipient.send(amt); // Return value IGNORED!
+}`,
+    safeCode: `// SAFE — Check return value (or use pull withdrawal helper)
+function payout(address payable recipient, uint256 amt) external {
+    require(pending[recipient] >= amt, "Insufficient");
+    pending[recipient] -= amt;
+    (bool ok, ) = recipient.call{value: amt}("");
+    require(ok, "Payout failed");
+}`,
+    explanation:
+      "Unlike `.transfer()`, low-level `.send()` and `.call()` return `false` instead of reverting when a transfer fails (e.g., recipient reverts or runs out of gas). Ignoring that boolean erases the user's balance silently.",
+    mitigationSummary:
+      "Always inspect `(bool ok, )` return values and revert on failure, or use OpenZeppelin `Address.sendValue` / `SafeERC20`.",
+    vulnerableSteps: [
+      { step: 1, actor: "Contract", action: "User has pending[Bob] = 5 QMS.", stateSnapshot: { pending: "5 QMS", bobReceived: "0 QMS" }, outcome: "normal" },
+      { step: 2, actor: "payout()", action: "Subtracted 5 QMS → pending[Bob] = 0 QMS.", stateSnapshot: { pending: "0 QMS", status: "deducted" }, outcome: "normal" },
+      { step: 3, actor: "Bob.receive()", action: "Fails (out of gas or revert) → .send() returns false silently!", stateSnapshot: { returnVal: "false (ignored!)", bobReceived: "0 QMS" }, outcome: "exploit" },
+      { step: 4, actor: "Result", action: "Transaction succeeds; Bob's 5 QMS accounting is permanently erased.", stateSnapshot: { lost: "5 QMS" }, outcome: "exploit" },
+    ],
+    safeSteps: [
+      { step: 1, actor: "Contract", action: "User has pending[Bob] = 5 QMS.", stateSnapshot: { pending: "5 QMS", bobReceived: "0 QMS" }, outcome: "normal" },
+      { step: 2, actor: "payout()", action: "Subtracted 5 QMS, calls recipient.call{value: 5 QMS}(\"\").", stateSnapshot: { pending: "0 QMS", calling: "true" }, outcome: "normal" },
+      { step: 3, actor: "Guard", action: "Call returns ok = false → require(ok) REVERTS entire transaction!", stateSnapshot: { tx: "REVERTED", pending: "5 QMS (restored)" }, outcome: "blocked" },
+      { step: 4, actor: "Result", action: "Bob's owed balance remains safely intact for retry.", stateSnapshot: { lost: "0 QMS" }, outcome: "blocked" },
+    ],
+    references: [
+      { label: "Solidity Error Handling Docs", url: "https://docs.soliditylang.org/en/latest/security-considerations.html#errors" },
+    ],
+  },
 ];

@@ -182,10 +182,19 @@ export default function PassportDetailPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
 
-        <div className="qs-card-elevated p-3.5 text-xs flex flex-wrap items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-          <strong>SHA-256 Integrity Hash:</strong>
-          <code className="font-mono break-all text-[11px]">{report.integrityHash}</code>
+        <div className="qs-card-elevated p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <strong>SHA-256 Integrity Hash:</strong>
+            <code className="font-mono break-all text-[11px]">{report.integrityHash}</code>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigator.clipboard?.writeText(report.integrityHash)}
+            className="px-2.5 py-1 rounded border text-[11px] hover:opacity-80 print:hidden shrink-0"
+          >
+            Copy Hash
+          </button>
         </div>
 
         <div className="space-y-2">
@@ -224,6 +233,17 @@ export default function PassportDetailPage({ params }: { params: Promise<{ slug:
               ))}
             </div>
           )}
+        </div>
+
+        <div className="qs-card-elevated p-4 space-y-1.5 text-xs">
+          <h2 className="text-sm font-semibold">Final Automated Assessment</h2>
+          <p style={{ color: "var(--qs-text-secondary)" }}>
+            Rating: <strong>{p.readiness.ratingLabel}</strong> ({p.readiness.overallScore === null ? "Insufficient Source Data" : `${p.readiness.overallScore}/100`}) · Cryptographic exposure:{" "}
+            <code>{p.readiness.cryptoExposure}</code>.{" "}
+            {p.counts.critical > 0 || p.counts.high > 0
+              ? `Detected ${p.counts.critical} Critical and ${p.counts.high} High finding(s) — prioritize remediation and manual runtime testing before any deployment.`
+              : "No Critical or High findings matched automated rules. Continue with manual review, runtime tests, and formal auditing for production deployments."}
+          </p>
         </div>
 
         <div className="space-y-1.5 text-xs border-t pt-4" style={{ color: "var(--qs-text-muted)" }}>

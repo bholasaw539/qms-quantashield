@@ -135,6 +135,26 @@ export default function DevelopersPage() {
         )}
       </div>
 
+      <div className="qs-card p-5 space-y-3 overflow-x-auto">
+        <h2 className="text-sm font-semibold">API v1 Response & Error Codes</h2>
+        <table className="w-full text-left text-xs">
+          <thead>
+            <tr className="border-b" style={{ color: "var(--qs-text-muted)" }}>
+              <th className="py-2 pr-3 font-medium">HTTP Status</th>
+              <th className="py-2 pr-3 font-medium">Meaning</th>
+              <th className="py-2 font-medium">Action</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y" style={{ color: "var(--qs-text-secondary)" }}>
+            <tr><td className="py-2 pr-3 font-mono text-emerald-400">200</td><td className="py-2 pr-3">Scan completed</td><td className="py-2">Inspect <code>thresholdExceeded</code>, <code>findings</code>, or <code>sarif</code></td></tr>
+            <tr><td className="py-2 pr-3 font-mono text-amber-400">400</td><td className="py-2 pr-3">Invalid JSON, path traversal, or binary input</td><td className="py-2">Fix request payload matching Zod schema</td></tr>
+            <tr><td className="py-2 pr-3 font-mono text-red-400">401</td><td className="py-2 pr-3">Missing/invalid API key</td><td className="py-2">Pass <code>x-api-key</code> or <code>Bearer</code> matching server <code>QUANTASHIELD_API_KEY</code></td></tr>
+            <tr><td className="py-2 pr-3 font-mono text-amber-400">413</td><td className="py-2 pr-3">Payload exceeds size limit</td><td className="py-2">Keep files ≤ 512 KB and total ≤ 2 MB</td></tr>
+            <tr><td className="py-2 pr-3 font-mono text-orange-400">429</td><td className="py-2 pr-3">Rate limit exceeded (30 req/min/IP)</td><td className="py-2">Back off and retry after 60 seconds</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div className="qs-card p-5 text-xs space-y-1.5" style={{ color: "var(--qs-text-secondary)" }}>
         <h2 className="text-sm font-semibold" style={{ color: "var(--qs-text)" }}>
           GitHub Actions Workflow Template

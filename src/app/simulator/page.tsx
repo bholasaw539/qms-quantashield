@@ -39,7 +39,7 @@ export default function SimulatorPage() {
         </span>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         {SIMULATION_SCENARIOS.map((s) => (
           <button
             key={s.id}

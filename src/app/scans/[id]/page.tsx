@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
+  Copy,
   Download,
   ExternalLink,
   FileCode2,
@@ -394,27 +395,41 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (activeReviewId === f.id) {
-                      setActiveReviewId(null);
-                    } else {
-                      setActiveReviewId(f.id);
-                      setReviewStatus(
-                        f.latestReview && f.latestReview.status !== "unreviewed"
-                          ? f.latestReview.status
-                          : "reviewed"
-                      );
-                      setReviewNote(f.latestReview?.note ?? "");
-                      setReviewError(null);
-                    }
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border hover:opacity-85 transition shrink-0"
-                >
-                  <MessageSquarePlus className="w-3.5 h-3.5" />
-                  {f.latestReview ? "Update Review" : "Review / Dismiss"}
-                </button>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const text = `[${f.severity.toUpperCase()}] ${f.ruleId} — ${f.title}\nLocation: ${f.filePath}:${f.lineStart}\nEvidence:\n${f.evidence}\nFix: ${f.remediation}`;
+                      navigator.clipboard?.writeText(text);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-85 transition"
+                    title="Copy finding & remediation"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    Copy Fix
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (activeReviewId === f.id) {
+                        setActiveReviewId(null);
+                      } else {
+                        setActiveReviewId(f.id);
+                        setReviewStatus(
+                          f.latestReview && f.latestReview.status !== "unreviewed"
+                            ? f.latestReview.status
+                            : "reviewed"
+                        );
+                        setReviewNote(f.latestReview?.note ?? "");
+                        setReviewError(null);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border hover:opacity-85 transition shrink-0"
+                  >
+                    <MessageSquarePlus className="w-3.5 h-3.5" />
+                    {f.latestReview ? "Update Review" : "Review / Dismiss"}
+                  </button>
+                </div>
               </div>
 
               <pre

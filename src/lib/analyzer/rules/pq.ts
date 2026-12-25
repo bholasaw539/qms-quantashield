@@ -77,30 +77,106 @@ export function runPqRules(file: ParsedSolidityFile): RawFinding[] {
     else if (node.type === "ImportDirective" && typeof node.path === "string") text = node.path;
     else if (node.type === "MemberAccess" && typeof node.memberName === "string") text = node.memberName;
 
-    if (!text) return;
-    for (const matcher of PQ_MATCHERS) {
-      if (matcher.regex.test(text) && !seen.has(matcher.ruleId)) {
-        seen.add(matcher.ruleId);
-        const loc = getLineRange(node);
-        findings.push(
-          makeFinding({
-            ruleId: matcher.ruleId,
-            classification: "informational",
-            severity: "info",
-            confidence: "high",
-            category: "pq_qms_integration",
-            title: matcher.title,
-            filePath: file.path,
-            lineStart: loc.start,
-            lineEnd: loc.end,
-            evidence: getEvidenceLines(file.lines, loc.start, loc.end, 2),
-            explanation: matcher.explanation,
-            impact: matcher.impact,
-            remediation: matcher.remediation,
-            references: [matcher.ref],
-          })
-        );
+    if (!text) {
+      // Fall through for FunctionCall hash-primitive checks below
+    } else {
+      for (const matcher of PQ_MATCHERS) {
+        if (matcher.regex.test(text) && !seen.has(matcher.ruleId)) {
+          seen.add(matcher.ruleId);
+          const loc = getLineRange(node);
+          findings.push(
+            makeFinding({
+              ruleId: matcher.ruleId,
+              classification: "informational",
+              severity: "info",
+              confidence: "high",
+              category: "pq_qms_integration",
+              title: matcher.title,
+              filePath: file.path,
+              lineStart: loc.start,
+              lineEnd: loc.end,
+              evidence: getEvidenceLines(file.lines, loc.start, loc.end, 2),
+              explanation: matcher.explanation,
+              impact: matcher.impact,
+              remediation: matcher.remediation,
+              references: [matcher.ref],
+            })
+          );
+        }
       }
+    }
+
+    // QS-PQ-005: 256-bit hash primitives (Grover-resistant sizing)
+    if (
+      node.type === "FunctionCall" &&
+      typeof node.expression === "object" &&
+      node.expression !== null &&
+      (node.expression as { type?: string }).type === "Identifier" &&
+      ((node.expression as { name?: string }).name === "keccak256" ||
+        (node.expression as { name?: string }).name === "sha256") &&
+      !seen.has("QS-PQ-005")
+    ) {
+      seen.add("QS-PQ-005");
+      const hashName = String((node.expression as { name?: string }).name);
+      const loc = getLineRange(node);
+      findings.push(
+        makeFinding({
+          ruleId: "QS-PQ-005",
+          classification: "informational",
+          severity: "info",
+          confidence: "high",
+          category: "pq_qms_integration",
+          title: `Hash primitive detected (${hashName}, 256-bit output)`,
+          filePath: file.path,
+          lineStart: loc.start,
+          lineEnd: loc.end,
+          evidence: getEvidenceLines(file.lines, loc.start, loc.end, 1),
+          explanation:
+            `\`${hashName}\` produces a 256-bit digest. Unlike elliptic-curve signatures (broken by Shor's algorithm), 256-bit hashes retain ~128-bit effective security against Grover's quantum search algorithm.`,
+          impact: "Lower post-quantum urgency than signature primitives; still audit hash preimage encoding to avoid collisions.",
+          remediation:
+            "Keep using standard 256-bit hashes (`keccak256` / `sha256`) with unambiguous `abi.encode` or EIP-712 structured hashing.",
+          references: [
+            { label: "Solidity Cryptographic Functions", url: "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions" },
+            { label: "NIST Post-Quantum Cryptography", url: "https://csrc.nist.gov/projects/post-quantum-cryptography" },
+          ],
+        })
+      );
+    }
+
+    // QS-PQ-006: Legacy 160-bit ripemd160 hash primitive
+    if (
+      node.type === "FunctionCall" &&
+      typeof node.expression === "object" &&
+      node.expression !== null &&
+      (node.expression as { type?: string }).type === "Identifier" &&
+      (node.expression as { name?: string }).name === "ripemd160" &&
+      !seen.has("QS-PQ-006")
+    ) {
+      seen.add("QS-PQ-006");
+      const loc = getLineRange(node);
+      findings.push(
+        makeFinding({
+          ruleId: "QS-PQ-006",
+          classification: "potential_risk",
+          severity: "medium",
+          confidence: "high",
+          category: "cryptographic_dependency",
+          title: "Legacy 160-bit ripemd160() hash dependency",
+          filePath: file.path,
+          lineStart: loc.start,
+          lineEnd: loc.end,
+          evidence: getEvidenceLines(file.lines, loc.start, loc.end, 1),
+          explanation:
+            "`ripemd160` outputs only 160 bits (~80-bit classical collision resistance, further reduced under Grover's algorithm). It provides weaker long-term margins than 256-bit hashes.",
+          impact: "Lower collision and quantum-search safety margin for long-lived commitments or identifiers.",
+          remediation:
+            "Prefer `keccak256` or `sha256` (256-bit) for new contracts and migration designs.",
+          references: [
+            { label: "Solidity Cryptographic Functions", url: "https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions" },
+          ],
+        })
+      );
     }
   });
 

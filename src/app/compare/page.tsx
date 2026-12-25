@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, GitCompareArrows, Loader2 } from "lucide-react";
+import { AlertTriangle, Download, GitCompareArrows, Loader2 } from "lucide-react";
 import type { ScanRecord } from "@/lib/analyzer/types";
 import type { ScanDiffResult } from "@/lib/compare";
 import { SeverityBadge } from "@/components/ui/Badges";
@@ -151,6 +151,24 @@ export default function ComparePage() {
               </ul>
             </div>
           )}
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                const blob = new Blob([JSON.stringify(diff, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `quantashield-compare-${diff.baseScan.id.slice(0, 6)}-vs-${diff.targetScan.id.slice(0, 6)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-85"
+            >
+              <Download className="w-3.5 h-3.5" /> Export Comparison JSON
+            </button>
+          </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div className="qs-card p-4">

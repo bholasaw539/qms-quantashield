@@ -65,6 +65,59 @@ export default function ReadinessPage() {
         </div>
       </div>
 
+      {/* Quantum Primitives vs Alternatives Matrix */}
+      <div className="qs-card p-5 space-y-3 overflow-x-auto">
+        <h2 className="text-sm font-semibold">Cryptographic Primitives & Post-Quantum Alternatives</h2>
+        <table className="w-full text-left text-xs">
+          <thead>
+            <tr className="border-b" style={{ color: "var(--qs-text-muted)" }}>
+              <th className="py-2 pr-3 font-medium">Primitive</th>
+              <th className="py-2 pr-3 font-medium">Quantum Risk</th>
+              <th className="py-2 pr-3 font-medium">Recommended Alternative / Role</th>
+              <th className="py-2 font-medium">Migration Complexity</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y" style={{ color: "var(--qs-text-secondary)" }}>
+            <tr>
+              <td className="py-2.5 pr-3 font-mono">ECDSA (secp256k1)</td>
+              <td className="py-2.5 pr-3 text-amber-400">Shor&apos;s algorithm (future)</td>
+              <td className="py-2.5 pr-3">ML-DSA (FIPS 204) / Hybrid + EIP-1271 agile interface</td>
+              <td className="py-2.5 font-medium">High (~2,420B vs 65B)</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-3 font-mono">Ed25519</td>
+              <td className="py-2.5 pr-3 text-amber-400">Shor&apos;s algorithm (future)</td>
+              <td className="py-2.5 pr-3">ML-DSA-44 + Ed25519 hybrid (used in QMS finality)</td>
+              <td className="py-2.5 font-medium">Medium–High</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-3 font-mono">Key Exchange (ECDH)</td>
+              <td className="py-2.5 pr-3 text-amber-400">Harvest-now / decrypt-later</td>
+              <td className="py-2.5 pr-3">ML-KEM (FIPS 203) — key encapsulation, NOT signing</td>
+              <td className="py-2.5 font-medium">Medium</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-3 font-mono">Long-Term Anchors</td>
+              <td className="py-2.5 pr-3 text-blue-400">Needs conservative fallback</td>
+              <td className="py-2.5 pr-3">SLH-DSA (FIPS 205, stateless hash-based)</td>
+              <td className="py-2.5 font-medium">High (7.8–49 KB sigs)</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-3 font-mono">keccak256 / sha256</td>
+              <td className="py-2.5 pr-3 text-emerald-400">Grover only (~128-bit margin)</td>
+              <td className="py-2.5 pr-3">Retain 256-bit hashes with unambiguous abi.encode</td>
+              <td className="py-2.5 font-medium">Low</td>
+            </tr>
+            <tr>
+              <td className="py-2.5 pr-3 font-mono">ripemd160</td>
+              <td className="py-2.5 pr-3 text-amber-400">Narrower 160-bit margin</td>
+              <td className="py-2.5 pr-3">Prefer keccak256 / sha256 for new designs</td>
+              <td className="py-2.5 font-medium">Low–Medium</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       {/* Assessed Scans */}
       <div className="qs-card p-5 space-y-3">
         <h2 className="text-sm font-semibold flex items-center gap-2">

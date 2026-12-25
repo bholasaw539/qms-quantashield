@@ -25,6 +25,8 @@ import {
   Bar,
   BarChart,
   Cell,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -437,6 +439,70 @@ export function OverviewClient({ initialSummary }: { initialSummary: DashboardSu
             </div>
           </div>
 
+          {/* PQ Readiness Trend & Priority Recommendations (Real Stored Data) */}
+          <div className="grid lg:grid-cols-5 gap-5">
+            <div className="qs-card p-6 lg:col-span-3 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold">PQ Readiness Score Trend</h2>
+                <span className="text-xs" style={{ color: "var(--qs-text-muted)" }}>
+                  Completed: {summary.statusCounts.completed} · Partial: {summary.statusCounts.partial} · Failed: {summary.statusCounts.failed}
+                </span>
+              </div>
+              {summary.readinessTrend.length >= 2 ? (
+                <div className="h-48 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={summary.readinessTrend} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
+                      <XAxis dataKey="label" tick={{ fill: "#94a3b8", fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <YAxis domain={[0, 100]} tick={{ fill: "#94a3b8", fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "#11151e",
+                          border: "1px solid #232a3b",
+                          borderRadius: "10px",
+                          fontSize: "12px",
+                          color: "#f1f5f9",
+                        }}
+                      />
+                      <Line type="monotone" dataKey="score" stroke="#60a5fa" strokeWidth={2.5} dot={{ r: 4, fill: "#7c3aed" }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              ) : (
+                <div className="h-48 flex items-center justify-center text-xs" style={{ color: "var(--qs-text-muted)" }}>
+                  Run at least 2 assessed scans to display your real PQ readiness trend line.
+                </div>
+              )}
+            </div>
+
+            <div className="qs-card p-6 lg:col-span-2 space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold">Top Priority Recommendations</h2>
+                <Link href="/migration" className="text-xs hover:underline" style={{ color: "var(--qs-accent-text)" }}>
+                  Assistant →
+                </Link>
+              </div>
+              {summary.topRecommendations.length === 0 ? (
+                <p className="text-xs py-4" style={{ color: "var(--qs-text-muted)" }}>
+                  No Critical/High/Medium recommendations recorded yet.
+                </p>
+              ) : (
+                <div className="space-y-2.5 text-xs">
+                  {summary.topRecommendations.map((rec) => (
+                    <div key={rec.ruleId} className="qs-card-elevated p-3 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <SeverityBadge severity={rec.severity} />
+                        <span className="font-mono text-[10px]" style={{ color: "var(--qs-text-muted)" }}>
+                          {rec.ruleId} · {rec.occurrences}x
+                        </span>
+                      </div>
+                      <div className="font-medium leading-snug">{rec.title}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
           {/* Recent Findings */}
           <div className="qs-card p-6 space-y-3">
             <h2 className="text-sm font-semibold flex items-center gap-2">
@@ -583,6 +649,7 @@ export function OverviewClient({ initialSummary }: { initialSummary: DashboardSu
               <div key={item.q}>
                 <button
                   type="button"
+                  aria-expanded={isOpen}
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-500/5 transition"
                 >

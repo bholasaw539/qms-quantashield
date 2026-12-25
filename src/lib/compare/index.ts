@@ -17,6 +17,7 @@ export interface ScanDiffResult {
   }[];
   newFindings: StoredFinding[];
   resolvedFindings: StoredFinding[];
+  persistentFindings: StoredFinding[];
   changedSeverity: {
     fingerprint: string;
     ruleId: string;
@@ -53,6 +54,7 @@ export function compareScans(base: ScanDetail, target: ScanDetail): ScanDiffResu
 
   const newFindings: StoredFinding[] = [];
   const resolvedFindings: StoredFinding[] = [];
+  const persistentFindings: StoredFinding[] = [];
   const changedSeverity: ScanDiffResult["changedSeverity"] = [];
   let unchangedCount = 0;
 
@@ -70,6 +72,7 @@ export function compareScans(base: ScanDetail, target: ScanDetail): ScanDiffResu
       });
     } else {
       unchangedCount += 1;
+      persistentFindings.push(tf);
     }
   }
 
@@ -108,6 +111,7 @@ export function compareScans(base: ScanDetail, target: ScanDetail): ScanDiffResu
     categoryDeltas,
     newFindings,
     resolvedFindings,
+    persistentFindings,
     changedSeverity,
     unchangedCount,
   };

@@ -2,6 +2,17 @@
 
 All notable changes to **QMS QuantaShield** are documented here.
 
+## [0.4.0] — 2026-12-25 (Scanner v0.2.0 / Rules v1.1.0 — Product Advancement)
+
+### Added
+- **General Solidity Security AST Rules (`QS-SEC-001..007`):** Reentrancy (CEI violation), unchecked low-level `.call`/`.send` return value, `delegatecall` risk, `unchecked {}` arithmetic blocks, unprotected privileged setters & deprecated `selfdestruct`, loop transfer DoS patterns, and AMM spot-reserve (`getReserves`) oracle heuristics.
+- **Hash Primitive PQ Rules (`QS-PQ-005`, `QS-PQ-006`):** Identifies 256-bit hashes (`keccak256`/`sha256`, Grover-resistant margin) and legacy 160-bit `ripemd160`.
+- **Attack Simulator Expanded (7 Labs):** Added **Spot-Price Oracle Manipulation** and **Unsafe External Call (Unchecked Return Value)**.
+- **Migration Assistant Roadmap:** Added visual 5-stage migration roadmap + guidance for all new `QS-SEC-*` and `QS-PQ-006` rules.
+- **Dashboard Analytics:** Added real **PQ Readiness Score Trend** (`LineChart`), scan status breakdown (`completed`/`partial`/`failed`), **Top Priority Recommendations**, and FAQ `aria-expanded` accessibility attribute.
+- **History, Compare, Passport & Developer UX:** Source-type filter chips on `/history`, `persistentFindings` + **Export Comparison JSON** on `/compare`, **Copy Fix** button on Scan Detail findings, duplicate-submit guard (`inFlightRef`) on `/scanner`, **Copy Hash** + **Final Automated Assessment** on `/passport/[slug]`, **Quantum Primitives Matrix** on `/readiness`, and **API v1 HTTP Error Reference Table** on `/developers`.
+- **Visual SaaS Redesign:** Clean atmospheric hero frame, elevated deep-navy focal QMS connectivity panel, window-framed analytics cards, pastel/frosted module cards, and 4-layer isometric QMS stack (preserving all original text, branding, and Dark/Light themes).
+
 ## [0.3.0] — 2026-12-24 (Phases 3–6 Complete)
 
 ### Added

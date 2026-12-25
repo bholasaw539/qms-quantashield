@@ -175,6 +175,31 @@ export default function MigrationPage() {
             </div>
           )}
 
+          {plan && (
+            <div className="qs-card p-5 space-y-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--qs-text-muted)" }}>
+                Visual Migration Roadmap
+              </h2>
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+                {[
+                  { step: "1. Current State", val: plan.targetLabel, sub: "Scanned source baseline", cls: "border-slate-500/30" },
+                  { step: "2. Identified Risks", val: `${plan.immediateCount + plan.highCount} urgent`, sub: `${plan.items.length} total item(s)`, cls: "border-orange-500/35" },
+                  { step: "3. Changes", val: `${plan.plannedCount} PQ steps`, sub: "NIST FIPS 203/204/205", cls: "border-blue-500/35" },
+                  { step: "4. Priority Review", val: `${plan.specialistReviewCount} specialist`, sub: "Manual crypto sign-off", cls: "border-violet-500/35" },
+                  { step: "5. Validation", val: `${completedCount}/${plan.items.length} done`, sub: "Browser-saved checklist", cls: "border-emerald-500/35" },
+                ].map((stage) => (
+                  <div key={stage.step} className={`qs-card-elevated p-3 border ${stage.cls} space-y-0.5`}>
+                    <div className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--qs-text-muted)" }}>
+                      {stage.step}
+                    </div>
+                    <div className="font-semibold truncate">{stage.val}</div>
+                    <div className="text-[11px]" style={{ color: "var(--qs-text-muted)" }}>{stage.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {loadingPlan ? (
             <div className="qs-card p-10 flex items-center justify-center gap-2 text-sm" style={{ color: "var(--qs-text-muted)" }}>
               <Loader2 className="w-4 h-4 animate-spin" /> Generating migration checklist...
