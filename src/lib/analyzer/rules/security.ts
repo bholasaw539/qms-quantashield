@@ -179,31 +179,49 @@ export function runSecurityRules(file: ParsedSolidityFile): RawFinding[] {
         }
       }
 
-      // QS-SEC-002: Unchecked low-level .call / .send return value
-      if (/^\s*[a-zA-Z_]\w*\.(call|send)\s*(\{|\()/m.test(bodyText)) {
-        pushUnique(
-          makeFinding({
-            ruleId: "QS-SEC-002",
-            classification: "potential_risk",
-            severity: "medium",
-            confidence: "medium",
-            category: "signature_compatibility",
-            title: `Unchecked low-level call/send return value in ${fnName || "function"}()`,
-            filePath: file.path,
-            lineStart: loc.start,
-            lineEnd: Math.min(loc.end, loc.start + 4),
-            evidence: getEvidenceLines(file.lines, loc.start, Math.min(loc.end, loc.start + 3), 3),
-            explanation:
-              "Low-level `.call(...)` and `.send(...)` return a boolean instead of reverting on failure. Ignoring the return value causes execution to continue silently even if the transfer or call failed.",
-            impact: "Silent accounting desync, stuck funds, or skipped security callbacks.",
-            remediation:
-              "Capture and check `(bool ok, ) = target.call(...); require(ok, \"Call failed\");` or use OpenZeppelin `Address.sendValue` / `SafeERC20`.",
-            references: [
-              { label: "Solidity Error Handling", url: "https://docs.soliditylang.org/en/latest/security-considerations.html#errors" },
-            ],
-          })
-        );
-      }
+      // QS-SEC-002: Unchecked low-level .call / .send return value (true AST check: catches single-line & multi-line!)
+      walkAst(node.body as AstNode, (stmt) => {
+        if (
+          stmt.type === "ExpressionStatement" &&
+          typeof stmt.expression === "object" &&
+          stmt.expression !== null &&
+          (stmt.expression as AstNode).type === "FunctionCall"
+        ) {
+          let callExpr = (stmt.expression as AstNode).expression as AstNode | undefined;
+          // Handle .call{value: x}(...) where expression is NameValueExpression
+          if (callExpr?.type === "NameValueExpression" && callExpr.expression) {
+            callExpr = callExpr.expression as AstNode;
+          }
+          if (
+            callExpr?.type === "MemberAccess" &&
+            (callExpr.memberName === "call" || callExpr.memberName === "send")
+          ) {
+            const sLoc = getLineRange(stmt);
+            pushUnique(
+              makeFinding({
+                ruleId: "QS-SEC-002",
+                classification: "potential_risk",
+                severity: "medium",
+                confidence: "high",
+                category: "signature_compatibility",
+                title: `Unchecked low-level ${callExpr.memberName}() return value in ${fnName || "function"}()`,
+                filePath: file.path,
+                lineStart: sLoc.start,
+                lineEnd: sLoc.end,
+                evidence: getEvidenceLines(file.lines, sLoc.start, sLoc.end, 2),
+                explanation:
+                  `Low-level \`.${callExpr.memberName}()\` returns a boolean instead of reverting on failure. Ignoring the return value causes execution to continue silently even if the transfer or call failed.`,
+                impact: "Silent accounting desync, stuck funds, or skipped security callbacks.",
+                remediation:
+                  "Capture and check `(bool ok, ) = target.call(...); require(ok, \"Call failed\");` or use OpenZeppelin `Address.sendValue` / `SafeERC20`.",
+                references: [
+                  { label: "Solidity Error Handling", url: "https://docs.soliditylang.org/en/latest/security-considerations.html#errors" },
+                ],
+              })
+            );
+          }
+        }
+      });
 
       // QS-SEC-005: Potentially unprotected privileged setter
       if (

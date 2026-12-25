@@ -58,6 +58,12 @@ describe("v1.1.0 General Solidity Security & Hash Primitive Rules", () => {
     expect(ids.has("QS-SEC-007")).toBe(true);
   });
 
+  it("detects single-line unchecked low-level call (QS-SEC-002 regression test)", () => {
+    const code = `pragma solidity ^0.8.20; contract OneLine { function poke(address t) external { t.call(""); } }`;
+    const res = analyzeSolidityProject([{ path: "OneLine.sol", content: code }]);
+    expect(res.findings.some((f) => f.ruleId === "QS-SEC-002")).toBe(true);
+  });
+
   it("detects 256-bit hashes (QS-PQ-005) and legacy ripemd160 (QS-PQ-006)", () => {
     const code = `
       pragma solidity ^0.8.20;
