@@ -1,16 +1,31 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { AlertTriangle, ExternalLink, FlaskConical, Play, RotateCcw, ShieldCheck } from "lucide-react";
 import { SIMULATION_SCENARIOS } from "@/lib/simulator";
 import { InlineFormattedText } from "@/components/ui/InlineFormattedText";
 import { SolidityCode } from "@/components/ui/SolidityCode";
 import { SeverityBadge } from "@/components/ui/Badges";
 
-export default function SimulatorPage() {
-  const [scenarioId, setScenarioId] = useState(SIMULATION_SCENARIOS[0].id);
+function SimulatorContent() {
+  const searchParams = useSearchParams();
+  const requested = searchParams.get("scenario");
+  const initialId =
+    requested && SIMULATION_SCENARIOS.some((s) => s.id === requested)
+      ? requested
+      : SIMULATION_SCENARIOS[0].id;
+
+  const [scenarioId, setScenarioId] = useState(initialId);
   const [mode, setMode] = useState<"vulnerable" | "safe">("vulnerable");
   const [visibleCount, setVisibleCount] = useState(1);
+
+  useEffect(() => {
+    if (requested && SIMULATION_SCENARIOS.some((s) => s.id === requested)) {
+      setScenarioId(requested);
+      setVisibleCount(1);
+    }
+  }, [requested]);
 
   const scenario = SIMULATION_SCENARIOS.find((s) => s.id === scenarioId) ?? SIMULATION_SCENARIOS[0];
   const steps = mode === "vulnerable" ? scenario.vulnerableSteps : scenario.safeSteps;
@@ -182,5 +197,19 @@ export default function SimulatorPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function SimulatorPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="qs-card p-8 text-sm" style={{ color: "var(--qs-text-muted)" }}>
+          Loading Attack Simulator labs...
+        </div>
+      }
+    >
+      <SimulatorContent />
+    </Suspense>
   );
 }

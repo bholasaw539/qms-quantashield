@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowRight, Info, ShieldCheck } from "lucide-react";
 import { listScans } from "@/lib/db";
 import { PQ_CATEGORY_META } from "@/lib/analyzer/types";
 import { ScorePill } from "@/components/ui/Badges";
+import { SignatureGasCalculator } from "@/components/readiness/SignatureGasCalculator";
 
 export const dynamic = "force-dynamic";
 
@@ -117,6 +118,9 @@ export default function ReadinessPage() {
           </tbody>
         </table>
       </div>
+
+      {/* Interactive NIST FIPS 204/205 Calldata Gas Estimator */}
+      <SignatureGasCalculator />
 
       {/* Assessed Scans */}
       <div className="qs-card p-5 space-y-3">

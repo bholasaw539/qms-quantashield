@@ -6,24 +6,26 @@
 
 ---
 
-## Feature Status (All Phases 0–6 Implemented — Pending Final User Review)
+## Feature Status (`v0.6.0` · Scanner `v0.2.0` · Rules `v1.1.0`)
 
 | Module | Name | Status |
 | --- | --- | --- |
-| **A** | Overview Dashboard (real SQLite totals, severity chart, live QMS status, empty state) | **Working (Phase 1)** |
-| **B** | Smart Contract Scanner (paste, `.sol` upload, QMS Testnet address + proxy check) | **Working (Phase 1)** |
-| **C** | PQ Readiness Analyzer (5-category weighted scoring + methodology/limitations) | **Working (Phase 1)** |
-| — | Scan History & False Positive Review (immutable findings + notes) | **Working (Phase 1)** |
-| **D** | PQ Migration Assistant (checklists, before/after snippets, specialist flags) | **Working (Phase 2)** |
-| **E** | Cryptography Library Analyzer (manifests, lockfiles, optional OSV.dev check) | **Working (Phase 2)** |
-| — | Reproducible Scan Comparison (fingerprint diffs, version warnings) | **Working (Phase 2)** |
-| **F** | Contract Security Passport (PDF print, JSON, SARIF v2.1.0, public/private links, SHA-256 verifier) | **Working (Phase 3)** |
-| **G** | Security Knowledge Center (cited QMS + NIST FIPS 203/204/205 guides) | **Working (Phase 4)** |
-| **H** | Interactive Attack Simulator (5 isolated safe educational labs) | **Working (Phase 5)** |
-| **I** | Continuous Security Monitoring (watchlist, RPC/Explorer drift diffing, on-demand + cron trigger*) | **Working (Phase 6*)** |
-| **J** | Developer REST API v1, CLI (`cli/quantashield.mjs`) & GitHub Actions template | **Working (Phase 6)** |
+| **A** | Overview Dashboard (real SQLite totals, severity chart, PQ score trend, live QMS RPC parity probe) | **Working** |
+| **B** | Smart Contract Scanner (paste, `.sol` upload, QMS Testnet address + EIP-1967 proxy check) | **Working** |
+| **—** | Multi-File Source Inspector (syntax-highlighted lines, severity highlights, jump-to-line from findings) | **Working** |
+| **C** | PQ Readiness Analyzer (5-category scoring + NIST FIPS 204/205 Calldata Gas Estimator) | **Working** |
+| **—** | Rules Catalog & Live Benchmark Lab (`/rules`, 37 AST rules, in-app fixture runner) | **Working** |
+| **—** | Scan History & False Positive Review (source-type filter chips, immutable findings + notes) | **Working** |
+| **D** | PQ Migration Assistant (5-stage roadmap, NIST checklists, before/after snippets) | **Working** |
+| **E** | Cryptography Library Analyzer (manifests, lockfiles, optional OSV.dev check) | **Working** |
+| **—** | Reproducible Scan Comparison (fingerprint diffs, persistent findings, JSON export) | **Working** |
+| **F** | Contract Security Passport (PDF print, JSON, SARIF v2.1.0, SHA-256 verifier, SVG README Badge API) | **Working** |
+| **G** | Security Knowledge Center (cited QMS + NIST FIPS 203/204/205 guides) | **Working** |
+| **H** | Interactive Attack Simulator (7 isolated safe educational labs + deep links from findings) | **Working** |
+| **I** | Continuous Security Monitoring (watchlist, RPC/Explorer drift diffing, on-demand + cron trigger*) | **Working*** |
+| **J** | Developer REST API v1, CLI (`cli/quantashield.mjs`) & GitHub Actions template | **Working** |
 
-> *Honest note on Module I: On-demand monitoring checks and drift history work live today via **Run Check Now** or external cron calling `POST /api/monitoring/:id/check`. Automatic 24/7 background polling requires a persistent worker process when deployed to production hosting.*
+> *Honest deployment notes: (1) On-demand monitoring checks and drift history work live today via **Run Check Now** or external cron calling `POST /api/monitoring/:id/check`. Automatic 24/7 background polling requires a persistent worker process. (2) On Vercel serverless, SQLite runs on ephemeral `/tmp/quantashield.db` across cold starts; link a managed PostgreSQL database (e.g., Neon) for permanent multi-user persistence.*
 
 ---
 

@@ -10,6 +10,7 @@ import {
   Download,
   ExternalLink,
   FileCode2,
+  FlaskConical,
   Loader2,
   MessageSquarePlus,
   Trash2,
@@ -23,6 +24,8 @@ import {
   SeverityBadge,
 } from "@/components/ui/Badges";
 import { SolidityCode } from "@/components/ui/SolidityCode";
+import { SourceCodeBrowser } from "@/components/findings/SourceCodeBrowser";
+import { RULE_TO_SIMULATOR_LAB } from "@/lib/simulator/mapping";
 
 function renderSafeInlineText(text: string): React.ReactNode {
   // Pure React rendering (no dangerouslySetInnerHTML) for **bold** and `code` tokens.
@@ -63,6 +66,7 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
   const [reviewError, setReviewError] = useState<string | null>(null);
   const [savingReview, setSavingReview] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [focusTarget, setFocusTarget] = useState<{ filePath: string; line: number; seq: number } | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -172,6 +176,9 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
   }
 
   const { scan, categories, findings, files } = detail;
+  const retainedPaths = new Set(
+    files.filter((f) => typeof f.content === "string" && f.content.length > 0).map((f) => f.path)
+  );
   const visibleFindings =
     severityFilter === "all" ? findings : findings.filter((f) => f.severity === severityFilter);
 
@@ -343,6 +350,11 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
         </div>
       )}
 
+      {/* Multi-file Source Inspector */}
+      {retainedPaths.size > 0 && (
+        <SourceCodeBrowser files={files} findings={findings} focusTarget={focusTarget} />
+      )}
+
       {/* Findings */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -398,6 +410,33 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {retainedPaths.has(f.filePath) && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFocusTarget((prev) => ({
+                          filePath: f.filePath,
+                          line: f.lineStart,
+                          seq: (prev?.seq ?? 0) + 1,
+                        }))
+                      }
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-85 transition"
+                      title="Jump to flagged line in Source Inspector"
+                    >
+                      <FileCode2 className="w-3.5 h-3.5" />
+                      View in Source
+                    </button>
+                  )}
+                  {RULE_TO_SIMULATOR_LAB[f.ruleId] && (
+                    <Link
+                      href={`/simulator?scenario=${encodeURIComponent(RULE_TO_SIMULATOR_LAB[f.ruleId].scenarioId)}`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-blue-500/40 text-blue-400 hover:bg-blue-500/10 transition"
+                      title={RULE_TO_SIMULATOR_LAB[f.ruleId].label}
+                    >
+                      <FlaskConical className="w-3.5 h-3.5" />
+                      Simulate →
+                    </Link>
+                  )}
                   <button
                     type="button"
                     onClick={() => {

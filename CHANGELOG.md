@@ -2,6 +2,16 @@
 
 All notable changes to **QMS QuantaShield** are documented here.
 
+## [0.6.0] — 2026-12-30 (Source Inspector, PQ Gas Estimator, README Badges & Simulator Deep Links)
+
+### Added & Updated
+- **Multi-File Source Code Inspector (`SourceCodeBrowser.tsx`):** Integrated directly into `/scans/[id]` with file tabs, line numbers, pure-React Solidity syntax highlighting, severity-colored line highlights, inline rule tags, and **`View in Source`** jump-to-line buttons on every finding card whose source is retained.
+- **Interactive PQ Signature Size & EVM Calldata Gas Calculator (`SignatureGasCalculator.tsx`):** Mounted on `/readiness` using exact NIST FIPS 204/205 byte sizes (`ECDSA`, `Ed25519`, `ML-DSA-44/65/87`, `SLH-DSA-SHA2-128s/f`), configurable zero-byte ratio & pubkey toggle, and live QMS Testnet `eth_gasPrice` fetched from `/api/qms/status`. Clearly states calldata-only scope.
+- **Dynamic SVG Security Status Badge API (`/api/badge/[slug]`):** Generates crisp SVG shields for public Security Passports (refuses private passports with HTTP 403; labels automated score, not an audit) with live preview and one-click Copy README Markdown snippet on `/passport/[slug]`.
+- **Finding → Attack Simulator Deep Links (`src/lib/simulator/mapping.ts`):** Maps 8 high-value rules (`QS-SEC-001/002/007`, `QS-SIG-001/003/004/005`, `QS-CRYPTO-007`) directly to matching isolated labs via **`Simulate →`** links using `/simulator?scenario=<id>` (Suspense-wrapped for static prerendering).
+- **Presentation Deck & README Sync:** Updated `public/presentation.html` to a solid-cobalt engineering theme with accurate `v0.6.0` specs (37 AST rules, 7 simulator labs, live `/rules` benchmark lab, QMS RPC parity checks, Source Inspector, PQ Gas Calculator, SVG README badges) and synced `README.md`.
+- **Tests:** Added `tests/platform/badge_mapping.test.ts` validating rule-to-simulator mappings and `/api/badge/[slug]` public/private/404/SVG-escaping behavior.
+
 ## [0.5.0] — 2026-12-30 (Anti-AI-Slop Engineering Redesign & QMS Dev Transparency)
 
 ### Changed & Added

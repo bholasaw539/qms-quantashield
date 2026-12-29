@@ -7,15 +7,15 @@
   <link rel="icon" href="/favicon.svg" />
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #11151e;
-      --surface-2: #161b26;
-      --border: #232a3b;
+      --bg: #0b0f16;
+      --surface: #11161f;
+      --surface-2: #161d29;
+      --border: #232c3d;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --dim: #64748b;
-      --purple: #7c3aed;
-      --blue: #3b82f6;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
       --cyan: #60a5fa;
       --green: #22c55e;
       --amber: #f59e0b;
@@ -30,9 +30,7 @@
       overflow: hidden;
     }
     body {
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 85%, rgba(59, 130, 246, 0.14), transparent 36%);
+      background: var(--bg);
     }
     .deck {
       height: 100vh;
@@ -86,7 +84,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.4px;
-      color: #a78bfa;
+      color: var(--cyan);
       margin-bottom: 12px;
     }
     h1 {
@@ -95,9 +93,7 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 16px;
-      background: linear-gradient(90deg, #f8fafc 0%, #c4b5fd 55%, #60a5fa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #f8fafc;
     }
     h2 {
       font-size: clamp(24px, 3.2vw, 36px);
@@ -127,16 +123,16 @@
       border-radius: 14px;
       padding: 18px 20px;
     }
-    .card-accent { border-color: rgba(124, 58, 237, 0.45); background: linear-gradient(180deg, rgba(124,58,237,0.10), var(--surface)); }
-    .card-amber { border-color: rgba(245, 158, 11, 0.4); background: linear-gradient(180deg, rgba(245,158,11,0.08), var(--surface)); }
-    .card-green { border-color: rgba(34, 197, 94, 0.35); background: linear-gradient(180deg, rgba(34,197,94,0.07), var(--surface)); }
+    .card-accent { border-color: rgba(37, 99, 235, 0.45); background: var(--surface); }
+    .card-amber { border-color: rgba(245, 158, 11, 0.4); background: var(--surface); }
+    .card-green { border-color: rgba(34, 197, 94, 0.35); background: var(--surface); }
     .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
     .card p, .card li { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
     .card ul { padding-left: 18px; display: grid; gap: 5px; }
-    .stat { font-size: 32px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .stat { font-size: 32px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
     .stat-blue { color: var(--cyan); }
     .stat-green { color: var(--green); }
-    .stat-purple { color: #a78bfa; }
+    .stat-purple { color: #cbd5e1; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.9em;
@@ -166,20 +162,22 @@
       font-size: 14px;
       font-weight: 600;
       color: #fff;
-      background: linear-gradient(90deg, var(--purple), var(--blue));
+      background: var(--accent);
       margin-right: 10px;
       margin-top: 8px;
     }
+    .btn-link:hover { background: var(--accent-hover); }
     .btn-ghost {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
     }
+    .btn-ghost:hover { background: #1e2636; }
     .disclaimer {
       margin-top: 22px;
       font-size: 12px;
       color: var(--dim);
-      border-left: 2px solid var(--purple);
+      border-left: 2px solid var(--accent);
       padding-left: 12px;
     }
     .notes {
@@ -190,7 +188,7 @@
       transform: translateX(-50%);
       width: min(860px, 92vw);
       background: #0f172a;
-      border: 1px solid rgba(124, 58, 237, 0.5);
+      border: 1px solid rgba(37, 99, 235, 0.5);
       border-radius: 12px;
       padding: 12px 16px;
       font-size: 13px;
@@ -200,7 +198,7 @@
       z-index: 20;
     }
     .notes.open { display: block; }
-    .notes strong { color: #c4b5fd; }
+    .notes strong { color: var(--cyan); }
     footer {
       height: 58px;
       padding: 0 24px;
@@ -208,7 +206,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(11, 13, 18, 0.85);
+      background: rgba(11, 15, 22, 0.92);
       position: relative;
     }
     .progress {
@@ -216,7 +214,7 @@
       top: -1px;
       left: 0;
       height: 2px;
-      background: linear-gradient(90deg, var(--purple), var(--blue));
+      background: var(--accent);
       transition: width 0.25s ease;
     }
     .controls { display: flex; align-items: center; gap: 8px; }
@@ -230,7 +228,7 @@
       font-weight: 500;
       cursor: pointer;
     }
-    button.ctrl:hover:not(:disabled) { border-color: var(--purple); }
+    button.ctrl:hover:not(:disabled) { border-color: var(--accent); }
     button.ctrl:disabled { opacity: 0.4; cursor: not-allowed; }
     .counter { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   </style>
@@ -254,18 +252,17 @@
         <div class="eyebrow">Post-Quantum Smart Contract Security &amp; Readiness Platform</div>
         <h1>QMS QuantaShield</h1>
         <p class="lead">
-          <strong>Prepare Today. Secure the Quantum Future.</strong><br />
-          A practical, developer-focused security platform that maps cryptographic dependencies,
-          identifies post-quantum migration risks, and detects live QMS Testnet contract hazards — with zero fabricated data.
+          Static Solidity AST security workbench and post-quantum readiness platform built for QMS Testnet (<code>Chain ID 19480</code>).
+          Inspects cryptographic dependencies, highlights line-level findings, estimates NIST FIPS 204/205 calldata overhead, and checks live QMS RPC parity.
         </p>
         <div>
           <a class="btn-link" href="https://qms-quantashield.vercel.app" target="_blank" rel="noopener">Live App ↗</a>
           <a class="btn-link btn-ghost" href="https://github.com/bholasaw539/qms-quantashield" target="_blank" rel="noopener">GitHub Repository ↗</a>
         </div>
         <div class="tag-row">
-          <span class="tag">13 Working Pages</span>
+          <span class="tag">14 Working Pages</span>
+          <span class="tag">37 Deterministic AST Rules</span>
           <span class="tag">Zero Wallet Required</span>
-          <span class="tag">Deterministic AST Engine</span>
           <span class="tag">NIST FIPS 203 / 204 / 205</span>
         </div>
         <p class="disclaimer">
@@ -300,42 +297,44 @@
             </ul>
           </div>
         </div>
-        <p class="disclaimer">Source verified directly from docs.qms.finance &amp; live RPC on 2026-12-24.</p>
+        <p class="disclaimer">Source verified directly from docs.qms.finance &amp; live RPC parity probes (safe == finalized, eth_gasPrice) on 2026-12-30.</p>
       </section>
 
       <!-- SLIDE 3 -->
-      <section class="slide" data-notes="Walk through the 4 pillars quickly so the team grasps the breadth of the platform: Scanner, Developer Intelligence, Trust/Education, and Monitoring/CI.">
+      <section class="slide" data-notes="Walk through the 4 pillars quickly so the team grasps the breadth of the platform: Scanner + Source Inspector, Developer Intelligence + Benchmarks, Trust/Simulator, and Monitoring/CI.">
         <div class="eyebrow">02 · Complete Platform Architecture</div>
-        <h2>13 Modules Across 4 Security Pillars</h2>
-        <p class="lead">Every module in the sidebar is real and working — zero placeholder buttons or fake terminal animations.</p>
+        <h2>14 Modules Across 4 Engineering Pillars</h2>
+        <p class="lead">Every page in the sidebar runs live deterministic logic or documented RPC probes — zero mock charts or fake terminals.</p>
         <div class="grid cols-2">
           <div class="card card-accent">
-            <h3>Core Security (Phases 1)</h3>
+            <h3>Core Security &amp; Source Inspection</h3>
             <ul>
-              <li><strong>Overview Dashboard:</strong> Live SQLite metrics &amp; QMS RPC/Explorer probe.</li>
+              <li><strong>Overview Dashboard:</strong> Live SQLite metrics &amp; QMS RPC parity probe.</li>
               <li><strong>Smart Contract Scanner:</strong> Paste, <code>.sol</code> upload, or QMS address lookup.</li>
-              <li><strong>PQ Readiness Analyzer:</strong> Transparent 5-category scoring.</li>
-              <li><strong>Scan History &amp; Review:</strong> Immutable findings + false-positive workflow.</li>
+              <li><strong>Source Code Inspector:</strong> Multi-file tabs, severity highlights, jump-to-line.</li>
+              <li><strong>PQ Readiness &amp; Gas Calc:</strong> 5-category score + FIPS 204/205 calldata estimator.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Developer Intelligence (Phase 2)</h3>
+            <h3>Developer Intelligence &amp; Benchmarks</h3>
             <ul>
-              <li><strong>PQ Migration Assistant:</strong> NIST-grounded checklists + before/after snippets.</li>
+              <li><strong>Rules &amp; Benchmark Lab:</strong> 37-rule catalog + live in-app fixture runner (<code>/rules</code>).</li>
+              <li><strong>PQ Migration Assistant:</strong> 5-stage roadmap + NIST before/after snippets.</li>
               <li><strong>Crypto Library Analyzer:</strong> npm/yarn/pnpm/Foundry + optional OSV.dev.</li>
-              <li><strong>Scan Comparison:</strong> Fingerprint diffs + version-mismatch warnings.</li>
+              <li><strong>Scan Comparison:</strong> Fingerprint diffs, persistent findings &amp; JSON export.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Reporting &amp; Education (Phases 3–5)</h3>
+            <h3>Reporting &amp; Education</h3>
             <ul>
-              <li><strong>Security Passport:</strong> Public/Private share URL, PDF, JSON, SARIF v2.1.0 &amp; SHA-256 hash.</li>
+              <li><strong>Security Passport:</strong> Public/Private URL, PDF, JSON, SARIF v2.1.0 &amp; SHA-256.</li>
+              <li><strong>Dynamic SVG Badge API:</strong> <code>/api/badge/[slug]</code> README shield (403 if private).</li>
               <li><strong>Knowledge Center:</strong> 8 cited articles with last-verified dates.</li>
-              <li><strong>Attack Simulator:</strong> 5 isolated labs (Reentrancy, Replay, <code>tx.origin</code>, etc.).</li>
+              <li><strong>Attack Simulator:</strong> 7 isolated labs deep-linked directly from findings.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Infrastructure (Phase 6)</h3>
+            <h3>Infrastructure</h3>
             <ul>
               <li><strong>Contract Monitoring:</strong> Live QMS bytecode &amp; EIP-1967 proxy drift checks.</li>
               <li><strong>Developer API v1:</strong> Optional API key (<code>timingSafeEqual</code>) + rate limit.</li>
@@ -346,18 +345,18 @@
       </section>
 
       <!-- SLIDE 4 -->
-      <section class="slide" data-notes="Highlight how scanning works safely: we parse Solidity into an AST — never executing uploaded code. Mention our real live scan of QwapRouter on QMS Testnet (88/100, 10 verified files via Blockscout V2).">
+      <section class="slide" data-notes="Highlight how scanning works safely: we parse Solidity into an AST — never executing uploaded code. Mention our 37 rules across 7 packs and live QwapRouter scan.">
         <div class="eyebrow">03 · Core Engine</div>
         <h2>Deterministic Solidity AST Scanner</h2>
         <p class="lead">Treats all uploaded code as untrusted text — parses syntax safely without ever executing Solidity or invoking a shell.</p>
         <div class="grid cols-3" style="margin-bottom:16px;">
           <div class="card">
-            <div class="stat stat-purple">6 Packs</div>
-            <p>Modular rules: <code>CRYPTO</code>, <code>SIG</code>, <code>KEY</code>, <code>UPG</code>, <code>PQ</code>, and QMS-specific <code>QS-QMS-*</code>.</p>
+            <div class="stat stat-purple">37 Rules</div>
+            <p>7 packs: <code>CRYPTO</code>, <code>SIG</code>, <code>KEY</code>, <code>UPG</code>, <code>PQ</code>, <code>QMS</code>, and general <code>SEC-001..007</code>.</p>
           </div>
           <div class="card">
-            <div class="stat stat-blue">0 FP</div>
-            <p>AST-aware: ignores keywords like <code>ecrecover</code> or <code>prevrandao</code> inside comments &amp; strings.</p>
+            <div class="stat stat-blue">7 / 7 PASS</div>
+            <p>In-app Benchmark Lab (<code>/rules</code>) verifies <code>FP: 0</code>, <code>FN: 0</code> across real fixtures.</p>
           </div>
           <div class="card">
             <div class="stat stat-green">Live Verified</div>
@@ -434,33 +433,33 @@
 
       <!-- SLIDE 7 -->
       <section class="slide" data-notes="Share real verified QA metrics from this session — no made-up numbers. Highlight that all 13 live Vercel pages and APIs passed after deployment.">
-        <div class="eyebrow">06 · Proof &amp; Verification (2026-12-25)</div>
-        <h2>Tested, Audited &amp; Live in Production</h2>
+        <div class="eyebrow">06 · Proof &amp; Verification (2026-12-30)</div>
+        <h2>Tested, Verified &amp; Live in Production</h2>
         <div class="grid cols-4" style="margin-bottom:16px;">
           <div class="card">
-            <div class="stat stat-green">34 / 34</div>
-            <p>Vitest automated tests passing across 9 suites.</p>
+            <div class="stat stat-green">45 / 45</div>
+            <p>Vitest automated tests passing across 12 suites (AST, QMS, API, badges).</p>
           </div>
           <div class="card">
-            <div class="stat stat-blue">13 / 13</div>
+            <div class="stat stat-blue">14 / 14</div>
             <p>Live Vercel pages returning <code>HTTP 200</code>.</p>
           </div>
           <div class="card">
-            <div class="stat stat-purple">0</div>
-            <p>TypeScript errors &amp; <code>npm audit</code> vulnerabilities.</p>
+            <div class="stat stat-purple">37 Rules</div>
+            <p>Zero TypeScript errors &amp; 0 <code>npm audit</code> vulnerabilities.</p>
           </div>
           <div class="card">
-            <div class="stat stat-green">0</div>
-            <p>Console &amp; API errors in end-to-end browser QA.</p>
+            <div class="stat stat-green">0 FP / FN</div>
+            <p>Verified live in <code>/rules</code> Benchmark Lab (<code>7/7 PASS</code>).</p>
           </div>
         </div>
         <div class="card">
           <h3>Verified Live Production Checks</h3>
           <ul>
-            <li><strong>CLI Exit Codes:</strong> <code>SafeCounter.sol</code> → exit <code>0</code> | <code>VulnerableEcrecover.sol --fail-on high</code> → exit <code>1</code>.</li>
-            <li><strong>SARIF v2.1.0 Export:</strong> Valid schema generated from live QMS <code>QwapRouter</code> passport (23 results).</li>
-            <li><strong>QMS Testnet Live RPC:</strong> <code>chainId=19480</code>, block height <code>#211878</code>, Explorer v2 API online.</li>
-            <li><strong>Attack Simulator:</strong> Verified Vulnerable (red exploit trace) vs Patched Safe (green blocked trace).</li>
+            <li><strong>QMS Testnet RPC Parity:</strong> <code>chainId=19480</code>, <code>safe == finalized</code> tag parity, live <code>eth_gasPrice</code> feeding the PQ Calldata Calculator.</li>
+            <li><strong>Deep Finding-to-Lab Links:</strong> Findings in <code>/scans/[id]</code> jump directly to highlighted source lines or matching <code>/simulator?scenario=…</code> labs.</li>
+            <li><strong>Dynamic Badge API:</strong> <code>/api/badge/[slug]</code> returns SVG shields for public passports and refuses private ones (<code>HTTP 403</code>).</li>
+            <li><strong>CLI &amp; SARIF v2.1.0:</strong> <code>SafeCounter.sol</code> → exit <code>0</code> | <code>VulnerableEcrecover.sol --fail-on high</code> → exit <code>1</code>.</li>
           </ul>
         </div>
       </section>
@@ -483,7 +482,7 @@
             </p>
             <p>
               <strong>Quick Demo Route:</strong><br />
-              <code>/</code> → <code>/scanner</code> → <code>/migration</code> → <code>/passport</code> → <code>/simulator</code> → <code>/developers</code>
+              <code>/</code> → <code>/scanner</code> → <code>/rules</code> → <code>/readiness</code> → <code>/passport</code> → <code>/simulator</code>
             </p>
           </div>
           <div class="card">
