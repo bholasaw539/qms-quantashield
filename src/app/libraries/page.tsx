@@ -202,7 +202,7 @@ export default function LibrariesPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-600 hover:opacity-90 disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold qs-btn-primary hover:opacity-90 disabled:opacity-60"
           >
             {submitting ? (
               <>

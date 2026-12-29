@@ -15,6 +15,7 @@ import {
   Moon,
   PackageSearch,
   Route,
+  Scale,
   ScanSearch,
   Settings,
   ShieldAlert,
@@ -39,6 +40,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { label: "Overview", href: "/", icon: LayoutDashboard },
       { label: "Contract Scanner", href: "/scanner", icon: ScanSearch },
       { label: "PQ Readiness Analyzer", href: "/readiness", icon: ShieldAlert },
+      { label: "Rules & Benchmarks", href: "/rules", icon: Scale },
       { label: "Scan History", href: "/history", icon: History },
       { label: "Scan Comparison", href: "/compare", icon: GitCompareArrows },
     ],
@@ -103,8 +105,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   onClick={onNavigate}
-                  className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[13px] font-medium transition ${
-                    active ? "border border-violet-500/35" : "hover:bg-slate-500/10 border border-transparent"
+                  className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-[13px] font-medium transition ${
+                    active ? "border border-blue-500/35" : "hover:bg-slate-500/10 border border-transparent"
                   }`}
                   style={
                     active
@@ -184,8 +186,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Menu className="w-5 h-5" />
             </button>
             <div className="truncate">
-              <span className="text-xs font-medium hidden sm:inline" style={{ color: "var(--qs-text-muted)" }}>
-                Prepare Today. Secure the Quantum Future.
+              <span className="text-xs font-mono hidden sm:inline" style={{ color: "var(--qs-text-muted)" }}>
+                Static Solidity AST Analyzer · No Code Execution
               </span>
               <span className="text-xs font-semibold sm:hidden">QuantaShield</span>
             </div>

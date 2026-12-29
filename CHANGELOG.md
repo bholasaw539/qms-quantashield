@@ -2,6 +2,15 @@
 
 All notable changes to **QMS QuantaShield** are documented here.
 
+## [0.5.0] — 2026-12-30 (Anti-AI-Slop Engineering Redesign & QMS Dev Transparency)
+
+### Changed & Added
+- **Anti-AI-Slop Visual Overhaul:** Replaced rainbow pastel cards, tilted decorative squares, centered marketing hero, and purple-to-blue gradient buttons across all pages with a disciplined, solid-cobalt engineering workbench theme (Dark & Light modes intact). Replaced stale slogans and dev-phase copy (`"in Phase 1"`, `"5 isolated labs"`) with exact technical metadata.
+- **Rules Catalog & Live Benchmark Lab (`/rules`, `/api/benchmark`, [catalog.ts](src/lib/analyzer/catalog.ts), [benchmark/index.ts](src/lib/benchmark/index.ts)):** Single-source-of-truth 37-rule AST catalog inspector plus live in-app fixture runner reporting real `PASS/FAIL`, `FP: 0`, `FN: 0`, and runtime `ms`.
+- **Live QMS RPC Parity Probes (`/api/qms/status`):** Added live `eth_gasPrice` (Gwei, 2× base-fee rule) and `safe == finalized` block-tag parity verification directly against QMS Testnet RPC.
+- **Pure-React Solidity Syntax Highlighter (`SolidityCode.tsx`):** Added safe zero-dependency tokenization (keywords, types, strings, comments, numbers — no `dangerouslySetInnerHTML`) on Scan Detail evidence and Attack Simulator code blocks, plus visual `Copied!` feedback on `Copy Fix`.
+- **Tests:** Added `tests/benchmark/catalog_suite.test.ts` (40/40 total tests passing).
+
 ## [0.4.0] — 2026-12-25 (Scanner v0.2.0 / Rules v1.1.0 — Product Advancement)
 
 ### Added

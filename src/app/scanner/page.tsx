@@ -54,7 +54,7 @@ export default function ScannerPage() {
     const next: { path: string; content: string; size: number }[] = [];
     for (const file of Array.from(fileList)) {
       if (!file.name.toLowerCase().endsWith(".sol")) {
-        setError(`Unsupported file "${file.name}". Only .sol Solidity files are accepted in Phase 1.`);
+        setError(`Unsupported file "${file.name}". Only .sol Solidity files are accepted.`);
         return;
       }
       if (file.size > 512 * 1024) {
@@ -360,7 +360,7 @@ export default function ScannerPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-600 hover:opacity-90 transition disabled:opacity-60"
+            className="qs-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-60"
           >
             {submitting ? (
               <>

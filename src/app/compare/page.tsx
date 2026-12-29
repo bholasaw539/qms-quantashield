@@ -129,7 +129,7 @@ export default function ComparePage() {
             type="button"
             onClick={runCompare}
             disabled={comparing}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-600 hover:opacity-90 disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold qs-btn-primary hover:opacity-90 disabled:opacity-60"
           >
             {comparing ? <Loader2 className="w-4 h-4 animate-spin" /> : <GitCompareArrows className="w-4 h-4" />}
             Compare Scans

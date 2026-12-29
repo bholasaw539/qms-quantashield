@@ -66,6 +66,10 @@ export interface QmsNetworkStatus {
     chainId: number | null;
     chainIdMatches: boolean;
     blockNumber: number | null;
+    safeBlockNumber: number | null;
+    finalizedTagBlockNumber: number | null;
+    safeMatchesFinalized: boolean | null;
+    gasPriceGwei: string | null;
     clientVersion: string | null;
     latencyMs: number | null;
     error: string | null;
@@ -88,17 +92,26 @@ export async function getQmsNetworkStatus(): Promise<QmsNetworkStatus> {
   const rpcPromise = (async (): Promise<QmsNetworkStatus["rpc"]> => {
     try {
       const client = makeRpcClient();
-      const [chainId, blockNum, clientVersion] = await Promise.all([
+      const [chainId, blockNum, clientVersion, gasPriceWei, safeBlock, finalizedBlock] = await Promise.all([
         client.getChainId(),
         client.getBlockNumber(),
         client.request({ method: "web3_clientVersion" }).catch(() => null),
+        client.getGasPrice().catch(() => null),
+        client.getBlock({ blockTag: "safe" }).catch(() => null),
+        client.getBlock({ blockTag: "finalized" }).catch(() => null),
       ]);
+      const safeNum = safeBlock?.number !== undefined ? Number(safeBlock.number) : null;
+      const finNum = finalizedBlock?.number !== undefined ? Number(finalizedBlock.number) : null;
       return {
         ok: true,
         url: QMS_TESTNET.rpcUrl,
         chainId,
         chainIdMatches: chainId === QMS_TESTNET.chainId,
         blockNumber: Number(blockNum),
+        safeBlockNumber: safeNum,
+        finalizedTagBlockNumber: finNum,
+        safeMatchesFinalized: safeNum !== null && finNum !== null ? safeNum === finNum : null,
+        gasPriceGwei: gasPriceWei !== null ? (Number(gasPriceWei) / 1e9).toFixed(3) : null,
         clientVersion: typeof clientVersion === "string" ? clientVersion : null,
         latencyMs: Date.now() - rpcStart,
         error: null,
@@ -110,6 +123,10 @@ export async function getQmsNetworkStatus(): Promise<QmsNetworkStatus> {
         chainId: null,
         chainIdMatches: false,
         blockNumber: null,
+        safeBlockNumber: null,
+        finalizedTagBlockNumber: null,
+        safeMatchesFinalized: null,
+        gasPriceGwei: null,
         clientVersion: null,
         latencyMs: null,
         error: err instanceof Error ? err.message.slice(0, 220) : "RPC request failed.",

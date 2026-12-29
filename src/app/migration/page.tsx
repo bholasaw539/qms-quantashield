@@ -95,7 +95,7 @@ export default function MigrationPage() {
         </div>
         <Link
           href="/scanner"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-600 hover:opacity-90 transition shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold qs-btn-primary hover:opacity-90 transition shrink-0"
         >
           New Contract Scan <ArrowRight className="w-4 h-4" />
         </Link>

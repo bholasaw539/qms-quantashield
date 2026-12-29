@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AlertTriangle, ExternalLink, FlaskConical, Play, RotateCcw, ShieldCheck } from "lucide-react";
 import { SIMULATION_SCENARIOS } from "@/lib/simulator";
 import { InlineFormattedText } from "@/components/ui/InlineFormattedText";
+import { SolidityCode } from "@/components/ui/SolidityCode";
 import { SeverityBadge } from "@/components/ui/Badges";
 
 export default function SimulatorPage() {
@@ -97,7 +98,7 @@ export default function SimulatorPage() {
               type="button"
               disabled={visibleCount >= steps.length}
               onClick={() => setVisibleCount((c) => Math.min(steps.length, c + 1))}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-600 disabled:opacity-50"
+              className="qs-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-50"
             >
               <Play className="w-3.5 h-3.5" /> Next Step ({visibleCount}/{steps.length})
             </button>
@@ -153,15 +154,11 @@ export default function SimulatorPage() {
         <div className="grid lg:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <div className="text-xs font-semibold text-red-400">Vulnerable Pattern (Educational Only)</div>
-            <pre className="p-3.5 rounded-xl text-[11px] font-mono overflow-x-auto border" style={{ backgroundColor: "var(--qs-code-bg)" }}>
-              {scenario.vulnerableCode}
-            </pre>
+            <SolidityCode code={scenario.vulnerableCode} />
           </div>
           <div className="space-y-1.5">
             <div className="text-xs font-semibold text-emerald-400">Defensive Safe Pattern</div>
-            <pre className="p-3.5 rounded-xl text-[11px] font-mono overflow-x-auto border" style={{ backgroundColor: "var(--qs-code-bg)" }}>
-              {scenario.safeCode}
-            </pre>
+            <SolidityCode code={scenario.safeCode} />
           </div>
         </div>
 

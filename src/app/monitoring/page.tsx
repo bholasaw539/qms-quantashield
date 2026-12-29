@@ -125,7 +125,7 @@ export default function MonitoringPage() {
         {error && <p className="text-xs text-red-400">{error}</p>}
         <button
           type="submit"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-violet-600 to-blue-600"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold qs-btn-primary"
         >
           <Plus className="w-3.5 h-3.5" /> Add Monitor
         </button>

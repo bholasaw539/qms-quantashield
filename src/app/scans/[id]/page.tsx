@@ -22,6 +22,7 @@ import {
   ScorePill,
   SeverityBadge,
 } from "@/components/ui/Badges";
+import { SolidityCode } from "@/components/ui/SolidityCode";
 
 function renderSafeInlineText(text: string): React.ReactNode {
   // Pure React rendering (no dangerouslySetInnerHTML) for **bold** and `code` tokens.
@@ -61,6 +62,7 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
   const [reviewNote, setReviewNote] = useState("");
   const [reviewError, setReviewError] = useState<string | null>(null);
   const [savingReview, setSavingReview] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -401,12 +403,14 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
                     onClick={() => {
                       const text = `[${f.severity.toUpperCase()}] ${f.ruleId} — ${f.title}\nLocation: ${f.filePath}:${f.lineStart}\nEvidence:\n${f.evidence}\nFix: ${f.remediation}`;
                       navigator.clipboard?.writeText(text);
+                      setCopiedId(f.id);
+                      setTimeout(() => setCopiedId((cur) => (cur === f.id ? null : cur)), 1800);
                     }}
                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-85 transition"
                     title="Copy finding & remediation"
                   >
                     <Copy className="w-3.5 h-3.5" />
-                    Copy Fix
+                    {copiedId === f.id ? "Copied!" : "Copy Fix"}
                   </button>
                   <button
                     type="button"
@@ -432,12 +436,7 @@ export default function ScanDetailPage({ params }: { params: Promise<{ id: strin
                 </div>
               </div>
 
-              <pre
-                className="p-3 rounded-lg text-xs font-mono overflow-x-auto border"
-                style={{ backgroundColor: "var(--qs-code-bg)" }}
-              >
-                {f.evidence}
-              </pre>
+              <SolidityCode code={f.evidence} />
 
               <div className="grid md:grid-cols-3 gap-3 text-xs leading-relaxed">
                 <div className="space-y-1">
