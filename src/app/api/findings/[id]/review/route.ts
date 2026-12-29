@@ -26,7 +26,7 @@ export async function POST(
     );
   }
 
-  const review = addFindingReview(id, parsed.data.status, parsed.data.note);
+  const review = await addFindingReview(id, parsed.data.status, parsed.data.note);
   if (!review) {
     return NextResponse.json({ error: "Finding not found." }, { status: 404 });
   }

@@ -339,7 +339,7 @@ export default function ScannerPage() {
           />
           <span>
             <strong className="font-medium" style={{ color: "var(--qs-text)" }}>
-              Save source code locally in SQLite
+              Save source code for Source Inspector
             </strong>{" "}
             so you can inspect full files later. Uncheck to store only hashes, metadata, and finding evidence snippets. You can delete any scan anytime.
           </span>

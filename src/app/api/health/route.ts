@@ -1,21 +1,20 @@
 import { NextResponse } from "next/server";
 import { APP_INFO } from "@/lib/config";
 import { RULE_CATALOG } from "@/lib/analyzer/catalog";
-import { getDb } from "@/lib/db";
+import { checkDbHealth, getDbBackendLabel } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const db = getDb();
-    db.prepare("SELECT 1 AS ok").get();
+    await checkDbHealth();
     return NextResponse.json({
       ok: true,
       name: APP_INFO.name,
       scannerVersion: APP_INFO.scannerVersion,
       rulesVersion: APP_INFO.rulesVersion,
       activeRuleCount: RULE_CATALOG.length,
-      database: process.env.VERCEL && !process.env.QUANTASHIELD_DB_PATH
-        ? "sqlite (ephemeral /tmp on Vercel)"
-        : "sqlite (node:sqlite)",
+      database: getDbBackendLabel(),
       timestamp: new Date().toISOString(),
     });
   } catch (err) {

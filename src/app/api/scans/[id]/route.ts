@@ -11,7 +11,7 @@ export async function GET(
   if (!id || id.length > 80) {
     return NextResponse.json({ error: "Invalid scan ID." }, { status: 400 });
   }
-  const detail = getScanById(id);
+  const detail = await getScanById(id);
   if (!detail) {
     return NextResponse.json({ error: "Scan not found." }, { status: 404 });
   }
@@ -26,7 +26,7 @@ export async function DELETE(
   if (!id || id.length > 80) {
     return NextResponse.json({ error: "Invalid scan ID." }, { status: 400 });
   }
-  const deleted = deleteScan(id);
+  const deleted = await deleteScan(id);
   if (!deleted) {
     return NextResponse.json({ error: "Scan not found." }, { status: 404 });
   }

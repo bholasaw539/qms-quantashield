@@ -64,7 +64,7 @@ export default function HistoryPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Scan History</h1>
           <p className="text-sm mt-1" style={{ color: "var(--qs-text-secondary)" }}>
-            Reproducible scan records stored locally in SQLite with SHA-256 source fingerprints.
+            Reproducible scan records stored with SHA-256 source fingerprints.
           </p>
         </div>
         <Link

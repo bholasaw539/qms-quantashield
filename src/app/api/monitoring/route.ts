@@ -16,7 +16,7 @@ export async function GET() {
     schedulerActive: false,
     schedulerNote:
       "On-demand check pipeline is active via 'Run Check Now' or external cron calling POST /api/monitoring/:id/check. Automatic 24/7 daemon scheduling requires a persistent worker process in production.",
-    monitors: listMonitors(),
+    monitors: await listMonitors(),
   });
 }
 
@@ -31,14 +31,14 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input." }, { status: 400 });
   }
-  const monitor = createMonitor(parsed.data);
+  const monitor = await createMonitor(parsed.data);
   return NextResponse.json({ monitor }, { status: 201 });
 }
 
 export async function DELETE(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("id")?.trim() ?? "";
   if (!id) return NextResponse.json({ error: "Missing id." }, { status: 400 });
-  const ok = deleteMonitor(id);
+  const ok = await deleteMonitor(id);
   if (!ok) return NextResponse.json({ error: "Monitor not found." }, { status: 404 });
   return NextResponse.json({ ok: true, id });
 }

@@ -2,6 +2,14 @@
 
 All notable changes to **QMS QuantaShield** are documented here.
 
+## [0.6.1] — 2026-12-30 (Persistent Neon PostgreSQL Backend on Vercel)
+
+### Added & Changed
+- **Dual Database Layer (`src/lib/db/{types,sqlite,postgres,index}.ts`):** Added `@neondatabase/serverless` (`v1.2.2`, MIT, 0 vulnerabilities) HTTP adapter for permanent **Neon PostgreSQL** persistence when `DATABASE_URL` or `POSTGRES_URL` is configured (Vercel Production), while keeping zero-config `node:sqlite` fallback for local dev and Vitest tests.
+- **Auto-Schema & Atomic Transactions:** Automatically creates tables and indexes on first connection inside an atomic `sql.transaction(...)`; uses parameterized `$1..$N` queries, single-query `DISTINCT ON` review joins, and `RETURNING id` delete checks.
+- **Async API & Server Component Migration:** Updated all 13 database-backed API routes, Server Component pages (`/`, `/readiness`), `/api/health` (`database: "postgresql (Neon Serverless)"`), and DB/badge tests to `await` the unified async database facade.
+- **Backend-Agnostic UI Copy:** Replaced hardcoded `"SQLite"` labels across Dashboard, History, Scanner, and Settings.
+
 ## [0.6.0] — 2026-12-30 (Source Inspector, PQ Gas Estimator, README Badges & Simulator Deep Links)
 
 ### Added & Updated

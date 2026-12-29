@@ -20,8 +20,7 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const base = getScanById(baseId);
-  const target = getScanById(targetId);
+  const [base, target] = await Promise.all([getScanById(baseId), getScanById(targetId)]);
   if (!base || !target) {
     return NextResponse.json({ error: "One or both selected scans were not found." }, { status: 404 });
   }

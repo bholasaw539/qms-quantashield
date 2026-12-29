@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
   if (!scanId || scanId.length > 80) {
     return NextResponse.json({ error: "Please provide a valid scanId query parameter." }, { status: 400 });
   }
-  const detail = getScanById(scanId);
+  const detail = await getScanById(scanId);
   if (!detail) {
     return NextResponse.json({ error: "Scan not found." }, { status: 404 });
   }

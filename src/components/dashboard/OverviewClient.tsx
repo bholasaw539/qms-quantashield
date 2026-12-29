@@ -193,7 +193,7 @@ export function OverviewClient({ initialSummary }: { initialSummary: DashboardSu
           </div>
           <h1 className="text-2xl font-semibold tracking-tight">Security Overview</h1>
           <p className="text-sm" style={{ color: "var(--qs-text-secondary)" }}>
-            Computed strictly from stored SQLite scans and live QMS Testnet RPC / Blockscout probes.
+            Computed strictly from stored scans and live QMS Testnet RPC / Blockscout probes.
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -332,7 +332,7 @@ export function OverviewClient({ initialSummary }: { initialSummary: DashboardSu
             <div className="qs-window-frame lg:col-span-2 flex flex-col">
               <div className="px-4 py-3 border-b flex items-center justify-between" style={{ backgroundColor: "var(--qs-surface-elevated)" }}>
                 <h2 className="text-xs font-semibold uppercase tracking-wide">Findings by Severity</h2>
-                <span className="text-[11px] font-mono" style={{ color: "var(--qs-text-muted)" }}>SQLite</span>
+                <span className="text-[11px] font-mono" style={{ color: "var(--qs-text-muted)" }}>DB</span>
               </div>
               <div className="p-4 flex-1">
                 {hasAnyFindings ? (

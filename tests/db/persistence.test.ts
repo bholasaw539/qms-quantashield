@@ -23,7 +23,7 @@ describe("SQLite Persistence, Privacy Retention & Immutable Reviews", () => {
       }
     `;
     const analysis = analyzeSolidityProject([{ path: "TestVault.sol", content: code }]);
-    const saved = saveScan({
+    const saved = await saveScan({
       sourceType: "paste",
       targetLabel: "TestVault",
       contractAddress: null,
@@ -36,7 +36,7 @@ describe("SQLite Persistence, Privacy Retention & Immutable Reviews", () => {
       analysis,
     });
 
-    const detail = getScanById(saved.id);
+    const detail = await getScanById(saved.id);
     expect(detail).not.toBeNull();
     // Privacy check: source content is NOT stored when retainSource = false
     expect(detail!.files[0].content).toBeNull();
@@ -45,21 +45,21 @@ describe("SQLite Persistence, Privacy Retention & Immutable Reviews", () => {
     // Review decision does NOT overwrite original finding evidence
     const firstFinding = detail!.findings[0];
     const origEvidence = firstFinding.evidence;
-    const rev = addFindingReview(firstFinding.id, "dismissed", "False positive for test");
+    const rev = await addFindingReview(firstFinding.id, "dismissed", "False positive for test");
     expect(rev).not.toBeNull();
 
-    const afterReview = getScanById(saved.id)!;
+    const afterReview = (await getScanById(saved.id))!;
     const updatedFinding = afterReview.findings.find((f) => f.id === firstFinding.id)!;
     expect(updatedFinding.evidence).toBe(origEvidence);
     expect(updatedFinding.latestReview?.status).toBe("dismissed");
 
     // Summary reflects real stored counts
-    const summary = getDashboardSummary();
+    const summary = await getDashboardSummary();
     expect(summary.totalScans).toBe(1);
 
     // Cascade delete removes everything
-    expect(deleteScan(saved.id)).toBe(true);
-    expect(getScanById(saved.id)).toBeNull();
-    expect(getDashboardSummary().totalScans).toBe(0);
+    expect(await deleteScan(saved.id)).toBe(true);
+    expect(await getScanById(saved.id)).toBeNull();
+    expect((await getDashboardSummary()).totalScans).toBe(0);
   });
 });

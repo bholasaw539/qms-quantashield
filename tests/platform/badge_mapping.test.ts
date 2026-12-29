@@ -29,7 +29,7 @@ describe("Simulator Mapping & Dynamic SVG Badge API", () => {
   });
 
   it("returns 404 for unknown passport slugs", async () => {
-    vi.mocked(getReportBySlug).mockReturnValueOnce(null);
+    vi.mocked(getReportBySlug).mockResolvedValueOnce(null);
     const res = await getBadge(new NextRequest("http://localhost/api/badge/missing"), {
       params: Promise.resolve({ slug: "missing" }),
     });
@@ -37,7 +37,7 @@ describe("Simulator Mapping & Dynamic SVG Badge API", () => {
   });
 
   it("refuses private passports with HTTP 403", async () => {
-    vi.mocked(getReportBySlug).mockReturnValueOnce({
+    vi.mocked(getReportBySlug).mockResolvedValueOnce({
       id: "r1",
       scanId: "s1",
       shareSlug: "priv-slug",
@@ -55,7 +55,7 @@ describe("Simulator Mapping & Dynamic SVG Badge API", () => {
   });
 
   it("renders a valid SVG badge for public passports without implying an audit", async () => {
-    vi.mocked(getReportBySlug).mockReturnValueOnce({
+    vi.mocked(getReportBySlug).mockResolvedValueOnce({
       id: "r2",
       scanId: "s2",
       shareSlug: "pub-slug",
@@ -82,7 +82,7 @@ describe("Simulator Mapping & Dynamic SVG Badge API", () => {
   });
 
   it("renders N/A on unverified public passports", async () => {
-    vi.mocked(getReportBySlug).mockReturnValueOnce({
+    vi.mocked(getReportBySlug).mockResolvedValueOnce({
       id: "r3",
       scanId: "s3",
       shareSlug: "na-slug",

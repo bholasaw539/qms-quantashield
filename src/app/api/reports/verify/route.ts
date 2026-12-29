@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input." }, { status: 400 });
   }
 
-  const record = getReportBySlug(parsed.data.shareSlug);
+  const record = await getReportBySlug(parsed.data.shareSlug);
   if (!record) {
     return NextResponse.json({ verified: false, reason: "No passport found with that ID." }, { status: 404 });
   }

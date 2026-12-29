@@ -18,8 +18,9 @@ const createReportSchema = z.object({
 });
 
 export async function GET() {
+  const reports = await listReports(50);
   return NextResponse.json({
-    reports: listReports(50).map((r) => ({
+    reports: reports.map((r) => ({
       id: r.id,
       scanId: r.scanId,
       targetLabel: r.targetLabel,
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid request." }, { status: 400 });
   }
-  const detail = getScanById(parsed.data.scanId);
+  const detail = await getScanById(parsed.data.scanId);
   if (!detail) {
     return NextResponse.json({ error: "Scan not found." }, { status: 404 });
   }
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
   const integrityHash = computeIntegrityHash(payload);
   const privateToken = parsed.data.visibility === "private" ? generatePrivateToken() : null;
 
-  const saved = createReportRecord({
+  const saved = await createReportRecord({
     scanId: detail.scan.id,
     shareSlug,
     visibility: parsed.data.visibility,

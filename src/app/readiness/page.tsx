@@ -8,8 +8,8 @@ import { SignatureGasCalculator } from "@/components/readiness/SignatureGasCalcu
 
 export const dynamic = "force-dynamic";
 
-export default function ReadinessPage() {
-  const scans = listScans(20);
+export default async function ReadinessPage() {
+  const scans = await listScans(20);
 
   return (
     <div className="space-y-6">

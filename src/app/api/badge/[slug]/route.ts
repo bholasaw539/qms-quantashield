@@ -22,7 +22,7 @@ export async function GET(
   context: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await context.params;
-  const record = getReportBySlug(slug);
+  const record = await getReportBySlug(slug);
   if (!record) {
     return new NextResponse("Not Found", { status: 404 });
   }

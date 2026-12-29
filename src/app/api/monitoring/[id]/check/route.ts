@@ -9,13 +9,13 @@ export async function POST(
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
-  const monitor = getMonitorById(id);
+  const monitor = await getMonitorById(id);
   if (!monitor) {
     return NextResponse.json({ error: "Monitor not found." }, { status: 404 });
   }
 
   const check = await runOnChainMonitorCheck(monitor);
-  const run = recordMonitorRun({
+  const run = await recordMonitorRun({
     monitorId: monitor.id,
     ...check,
   });

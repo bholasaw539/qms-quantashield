@@ -17,7 +17,7 @@ export default function SettingsPage() {
       const res = await fetch("/api/scans", { method: "DELETE" });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
-      setMessage(`Deleted ${data.deletedCount} scan record(s) from local SQLite storage.`);
+      setMessage(`Deleted ${data.deletedCount} scan record(s) from database storage.`);
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Failed to clear scans.");
     } finally {

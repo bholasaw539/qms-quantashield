@@ -13,7 +13,7 @@ const libraryScanSchema = z.object({
 });
 
 export async function GET() {
-  return NextResponse.json({ scans: listDependencyScans(25) });
+  return NextResponse.json({ scans: await listDependencyScans(25) });
 }
 
 export async function POST(req: NextRequest) {
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
       content,
       enableOsvLookup,
     });
-    const saved = saveDependencyScan({
+    const saved = await saveDependencyScan({
       fileName: safeName,
       ...result,
     });
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("id")?.trim() ?? "";
   if (!id) return NextResponse.json({ error: "Missing id query parameter." }, { status: 400 });
-  const deleted = deleteDependencyScan(id);
+  const deleted = await deleteDependencyScan(id);
   if (!deleted) return NextResponse.json({ error: "Dependency scan not found." }, { status: 404 });
   return NextResponse.json({ ok: true, id });
 }

@@ -25,7 +25,7 @@
 | **I** | Continuous Security Monitoring (watchlist, RPC/Explorer drift diffing, on-demand + cron trigger*) | **Working*** |
 | **J** | Developer REST API v1, CLI (`cli/quantashield.mjs`) & GitHub Actions template | **Working** |
 
-> *Honest deployment notes: (1) On-demand monitoring checks and drift history work live today via **Run Check Now** or external cron calling `POST /api/monitoring/:id/check`. Automatic 24/7 background polling requires a persistent worker process. (2) On Vercel serverless, SQLite runs on ephemeral `/tmp/quantashield.db` across cold starts; link a managed PostgreSQL database (e.g., Neon) for permanent multi-user persistence.*
+> *Honest deployment notes: (1) On-demand monitoring checks and drift history work live today via **Run Check Now** or external cron calling `POST /api/monitoring/:id/check`. Automatic 24/7 background polling requires a persistent worker process. (2) Persistent database storage automatically uses **Neon Serverless PostgreSQL** whenever `DATABASE_URL` (or `POSTGRES_URL`) is configured (e.g., on Vercel), and falls back to local `node:sqlite` for zero-config local development and tests.*
 
 ---
 

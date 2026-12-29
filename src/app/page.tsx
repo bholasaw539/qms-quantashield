@@ -4,7 +4,7 @@ import { OverviewClient } from "@/components/dashboard/OverviewClient";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const initialSummary = getDashboardSummary();
+export default async function HomePage() {
+  const initialSummary = await getDashboardSummary();
   return <OverviewClient initialSummary={initialSummary} />;
 }

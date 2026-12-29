@@ -17,7 +17,7 @@ export async function GET(
   context: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await context.params;
-  const record = getReportBySlug(slug);
+  const record = await getReportBySlug(slug);
   if (!record) {
     return NextResponse.json({ error: "Security Passport not found." }, { status: 404 });
   }
@@ -78,7 +78,7 @@ export async function DELETE(
   context: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await context.params;
-  const deleted = deleteReportBySlug(slug);
+  const deleted = await deleteReportBySlug(slug);
   if (!deleted) {
     return NextResponse.json({ error: "Security Passport not found." }, { status: 404 });
   }

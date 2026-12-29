@@ -12,9 +12,9 @@ export async function GET(req: NextRequest) {
   try {
     const summaryOnly = req.nextUrl.searchParams.get("summary") === "1";
     if (summaryOnly) {
-      return NextResponse.json(getDashboardSummary());
+      return NextResponse.json(await getDashboardSummary());
     }
-    return NextResponse.json({ scans: listScans(100) });
+    return NextResponse.json({ scans: await listScans(100) });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to load scans." },
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
 
       const files: SourceFileInput[] = [{ path: pathCheck.path, content: input.sourceCode }];
       const analysis = analyzeSolidityProject(files);
-      const saved = saveScan({
+      const saved = await saveScan({
         sourceType: "paste",
         targetLabel: input.targetLabel || pathCheck.path,
         contractAddress: null,
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
       }
 
       const analysis = analyzeSolidityProject(files);
-      const saved = saveScan({
+      const saved = await saveScan({
         sourceType: "upload",
         targetLabel: input.targetLabel || (files.length === 1 ? files[0].path : `${files.length} Solidity files`),
         contractAddress: null,
@@ -136,7 +136,7 @@ export async function POST(req: NextRequest) {
       extraNotes.unshift(`Verified source retrieved via ${lookup.sourceApiUsed} on ${QMS_TESTNET.explorerUrl}.`);
     }
 
-    const saved = saveScan({
+    const saved = await saveScan({
       sourceType: "address",
       targetLabel: input.targetLabel || lookup.contractName || `${lookup.address.slice(0, 10)}...${lookup.address.slice(-6)}`,
       contractAddress: lookup.address,
@@ -162,7 +162,7 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE() {
   try {
-    const deletedCount = deleteAllScans();
+    const deletedCount = await deleteAllScans();
     return NextResponse.json({ deletedCount });
   } catch (err) {
     return NextResponse.json(
